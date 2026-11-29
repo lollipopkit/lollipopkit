@@ -27,7 +27,10 @@
 </script>
 
 <header class="site-nav">
-  <a class="brand" href="/" dir="ltr">lollipopkit</a>
+  <a class="brand" href="/" dir="ltr">
+    <img src="/favicon.png" alt="" width="22" height="22" />
+    lollipopkit
+  </a>
   <div class="nav-actions">
     <LanguageSelect />
   </div>

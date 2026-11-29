@@ -44,6 +44,11 @@ const es: Translation = {
       description:
         'Gráficos de CPU, sensores, GPU y más, con terminal SSH, SFTP, Docker, procesos, servicios y S.M.A.R.T. en una sola app.',
     },
+    mosaicit: {
+      tagline: 'Censura de privacidad local para capturas y fotos.',
+      description:
+        'Detecta nombres, teléfonos, direcciones, documentos, códigos QR, rostros y más sin OCR ni acceso a la red, con cinco estilos irreversibles y una CLI en Rust.',
+    },
     mmetrics: {
       tagline: 'Monitor del sistema para Apple Silicon en la barra de menús.',
       description:
@@ -62,16 +67,11 @@ const es: Translation = {
   },
   tools: {
     title: 'Herramientas',
-    monitor:
-      'Agente de servidor para ServerBox. Necesario para notificaciones push, widgets y la app del reloj; también ofrece un panel web.',
     lk: 'Un lenguaje de programación ligero escrito en Rust, con una VM y un backend de compilación nativa.',
-    ormc: 'Modelos de OpenRouter, actualizados a diario, con comparación de precio y contexto.',
     liquidGlass: 'Efectos de vidrio líquido y refracción para React, Svelte y Vue.',
     exedevCli: 'CLI no oficial para exe.dev.',
     agentSkills: 'Skills de agente para TrailBase, traspasos, documentos enlazados y más.',
     piModelsMetadata: 'Extensión de Pi que lista los modelos de un proveedor y añade metadatos de OpenRouter.',
-    piTabFollowUp: 'Extensión de Pi para enviar mensajes de seguimiento con Tab.',
-    piUiFinetune: 'Extensión de Pi que acorta la vista contraída de resultados de herramientas extensos.',
     utilsFish: 'Utilidades para fish shell: archivos comprimidos y administración del sistema.',
   },
   libraries: {
@@ -82,8 +82,6 @@ const es: Translation = {
     ntexBasicauth: 'Middleware de autorización Basic para ntex.',
     ntexRatelimiter: 'Middleware de limitación de tasa para ntex.',
     qcl: 'Query Check Language, un pequeño lenguaje de expresiones para comprobaciones de control de acceso.',
-    term: 'Control de terminal: cursor, colores y texto.',
-    flMagnetic: 'Selector de burbujas flotantes al estilo Magnetic para Flutter.',
     webdavClient: 'Cliente WebDAV, un fork mantenido de webdav_client.',
     exaGo: 'SDK para la API de búsqueda de Exa.',
     seaGlass: 'Sistema de diseño de estilo vidrio.',

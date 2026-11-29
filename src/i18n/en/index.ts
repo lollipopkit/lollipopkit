@@ -43,6 +43,11 @@ const en: BaseTranslation = {
       description:
         'Status charts for CPU, sensors, GPU and more, with an SSH terminal, SFTP, Docker, processes, services and S.M.A.R.T. in one app.',
     },
+    mosaicit: {
+      tagline: 'On-device privacy redaction for screenshots and photos.',
+      description:
+        'Detects names, phones, addresses, IDs, QR codes, faces and more without OCR or network access, with five non-reversible redaction styles and a Rust CLI.',
+    },
     mmetrics: {
       tagline: 'Apple Silicon system monitor for the menu bar.',
       description:
@@ -61,16 +66,11 @@ const en: BaseTranslation = {
   },
   tools: {
     title: 'Tools',
-    monitor:
-      'Server-side agent for ServerBox. Needed for push notifications, widgets and the watch app; also serves a web panel.',
     lk: 'A lightweight programming language written in Rust, with a VM and a native compiler backend.',
-    ormc: 'OpenRouter models, updated daily, with price and context comparison.',
     liquidGlass: 'Liquid glass and refraction effects for React, Svelte and Vue.',
     exedevCli: 'Unofficial CLI for exe.dev.',
     agentSkills: 'Agent skills for TrailBase, handoffs, linked docs and more.',
     piModelsMetadata: 'Pi extension that lists a provider’s models and adds OpenRouter metadata.',
-    piTabFollowUp: 'Pi extension for sending follow-up messages with Tab.',
-    piUiFinetune: 'Pi extension that shortens the collapsed display of verbose tool results.',
     utilsFish: 'fish shell utilities for archives and system management.',
   },
   libraries: {
@@ -81,8 +81,6 @@ const en: BaseTranslation = {
     ntexBasicauth: 'Basic authorization middleware for ntex.',
     ntexRatelimiter: 'Rate limiting middleware for ntex.',
     qcl: 'Query Check Language, a small expression language for access control checks.',
-    term: 'Terminal control: cursor, colors and text.',
-    flMagnetic: 'Magnetic-style floating bubble picker for Flutter.',
     webdavClient: 'WebDAV client, a maintained fork of webdav_client.',
     exaGo: 'SDK for the Exa search API.',
     seaGlass: 'Glass-style design system.',

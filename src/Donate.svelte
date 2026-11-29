@@ -3,7 +3,7 @@
   import LL from './i18n/i18n-svelte'
   import { activateLocale, chooseLocale, getInitialLocale } from './lib/i18n'
   import LanguageSelect from './lib/LanguageSelect.svelte'
-  import { donations, links } from './lib/donate'
+  import { donationsByAmount, links } from './lib/donate'
 
   const initialLocale = getInitialLocale()
   activateLocale(initialLocale)
@@ -23,7 +23,10 @@
 </script>
 
 <header class="site-nav">
-  <a class="brand" href="/" dir="ltr">lollipopkit</a>
+  <a class="brand" href="/" dir="ltr">
+    <img src="/favicon.png" alt="" width="22" height="22" />
+    lollipopkit
+  </a>
   <div class="nav-actions">
     <LanguageSelect />
   </div>
@@ -43,7 +46,7 @@
 
   <h2>{$LL.donate.donors()}</h2>
   <ul class="donor-list">
-    {#each donations as donation, index (index)}
+    {#each donationsByAmount as donation, index (index)}
       <li>
         <span dir="auto">{donation.name}</span>
         <span class="donor-amount" dir="ltr">{donation.currency} {donation.amount}</span>
