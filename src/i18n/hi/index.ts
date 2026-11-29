@@ -44,6 +44,11 @@ const hi: Translation = {
       description:
         'CPU, सेंसर, GPU आदि के स्थिति चार्ट, साथ में SSH टर्मिनल, SFTP, Docker, प्रोसेस, सर्विस और S.M.A.R.T. — एक ही ऐप में।',
     },
+    mosaicit: {
+      tagline: 'स्क्रीनशॉट और फ़ोटो के लिए ऑन-डिवाइस गोपनीयता मास्किंग।',
+      description:
+        'बिना OCR या नेटवर्क एक्सेस के नाम, फ़ोन, पते, आईडी, QR कोड, चेहरे और अन्य निजी जानकारी पहचानता है; पाँच अपरिवर्तनीय स्टाइल और एक Rust CLI के साथ।',
+    },
     mmetrics: {
       tagline: 'मेन्यू बार के लिए Apple Silicon सिस्टम मॉनिटर।',
       description:
@@ -62,16 +67,11 @@ const hi: Translation = {
   },
   tools: {
     title: 'टूल्स',
-    monitor:
-      'ServerBox के लिए सर्वर-साइड एजेंट। पुश नोटिफ़िकेशन, विजेट और वॉच ऐप के लिए ज़रूरी; वेब पैनल भी देता है।',
     lk: 'Rust में लिखी एक हल्की प्रोग्रामिंग भाषा, VM और नेटिव कंपाइलर बैकएंड के साथ।',
-    ormc: 'OpenRouter मॉडल, रोज़ अपडेट, कीमत और कॉन्टेक्स्ट की तुलना के साथ।',
     liquidGlass: 'React, Svelte और Vue के लिए लिक्विड ग्लास और रिफ़्रैक्शन इफ़ेक्ट।',
     exedevCli: 'exe.dev के लिए अनौपचारिक CLI।',
     agentSkills: 'TrailBase, हैंडऑफ़, लिंक्ड डॉक्स आदि के लिए एजेंट स्किल्स।',
     piModelsMetadata: 'Pi एक्सटेंशन जो किसी प्रोवाइडर के मॉडल सूचीबद्ध करता है और OpenRouter मेटाडेटा जोड़ता है।',
-    piTabFollowUp: 'Tab से फ़ॉलो-अप संदेश भेजने के लिए Pi एक्सटेंशन।',
-    piUiFinetune: 'Pi एक्सटेंशन जो लंबे टूल परिणामों का संक्षिप्त प्रदर्शन छोटा करता है।',
     utilsFish: 'आर्काइव और सिस्टम प्रबंधन के लिए fish shell यूटिलिटी।',
   },
   libraries: {
@@ -82,8 +82,6 @@ const hi: Translation = {
     ntexBasicauth: 'ntex के लिए Basic ऑथराइज़ेशन मिडलवेयर।',
     ntexRatelimiter: 'ntex के लिए रेट लिमिटिंग मिडलवेयर।',
     qcl: 'Query Check Language, एक्सेस कंट्रोल जाँच के लिए छोटी एक्सप्रेशन भाषा।',
-    term: 'टर्मिनल नियंत्रण: कर्सर, रंग और टेक्स्ट।',
-    flMagnetic: 'Flutter के लिए Magnetic-शैली का तैरता बबल पिकर।',
     webdavClient: 'WebDAV क्लाइंट, webdav_client का अनुरक्षित फ़ोर्क।',
     exaGo: 'Exa सर्च API के लिए SDK।',
     seaGlass: 'ग्लास शैली का डिज़ाइन सिस्टम।',

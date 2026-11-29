@@ -134,6 +134,16 @@ type RootTranslation = {
 			 */
 			description: string
 		}
+		mosaicit: {
+			/**
+			 * O​n​-​d​e​v​i​c​e​ ​p​r​i​v​a​c​y​ ​r​e​d​a​c​t​i​o​n​ ​f​o​r​ ​s​c​r​e​e​n​s​h​o​t​s​ ​a​n​d​ ​p​h​o​t​o​s​.
+			 */
+			tagline: string
+			/**
+			 * D​e​t​e​c​t​s​ ​n​a​m​e​s​,​ ​p​h​o​n​e​s​,​ ​a​d​d​r​e​s​s​e​s​,​ ​I​D​s​,​ ​Q​R​ ​c​o​d​e​s​,​ ​f​a​c​e​s​ ​a​n​d​ ​m​o​r​e​ ​w​i​t​h​o​u​t​ ​O​C​R​ ​o​r​ ​n​e​t​w​o​r​k​ ​a​c​c​e​s​s​,​ ​w​i​t​h​ ​f​i​v​e​ ​n​o​n​-​r​e​v​e​r​s​i​b​l​e​ ​r​e​d​a​c​t​i​o​n​ ​s​t​y​l​e​s​ ​a​n​d​ ​a​ ​R​u​s​t​ ​C​L​I​.
+			 */
+			description: string
+		}
 		mmetrics: {
 			/**
 			 * A​p​p​l​e​ ​S​i​l​i​c​o​n​ ​s​y​s​t​e​m​ ​m​o​n​i​t​o​r​ ​f​o​r​ ​t​h​e​ ​m​e​n​u​ ​b​a​r​.
@@ -171,17 +181,9 @@ type RootTranslation = {
 		 */
 		title: string
 		/**
-		 * S​e​r​v​e​r​-​s​i​d​e​ ​a​g​e​n​t​ ​f​o​r​ ​S​e​r​v​e​r​B​o​x​.​ ​N​e​e​d​e​d​ ​f​o​r​ ​p​u​s​h​ ​n​o​t​i​f​i​c​a​t​i​o​n​s​,​ ​w​i​d​g​e​t​s​ ​a​n​d​ ​t​h​e​ ​w​a​t​c​h​ ​a​p​p​;​ ​a​l​s​o​ ​s​e​r​v​e​s​ ​a​ ​w​e​b​ ​p​a​n​e​l​.
-		 */
-		monitor: string
-		/**
 		 * A​ ​l​i​g​h​t​w​e​i​g​h​t​ ​p​r​o​g​r​a​m​m​i​n​g​ ​l​a​n​g​u​a​g​e​ ​w​r​i​t​t​e​n​ ​i​n​ ​R​u​s​t​,​ ​w​i​t​h​ ​a​ ​V​M​ ​a​n​d​ ​a​ ​n​a​t​i​v​e​ ​c​o​m​p​i​l​e​r​ ​b​a​c​k​e​n​d​.
 		 */
 		lk: string
-		/**
-		 * O​p​e​n​R​o​u​t​e​r​ ​m​o​d​e​l​s​,​ ​u​p​d​a​t​e​d​ ​d​a​i​l​y​,​ ​w​i​t​h​ ​p​r​i​c​e​ ​a​n​d​ ​c​o​n​t​e​x​t​ ​c​o​m​p​a​r​i​s​o​n​.
-		 */
-		ormc: string
 		/**
 		 * L​i​q​u​i​d​ ​g​l​a​s​s​ ​a​n​d​ ​r​e​f​r​a​c​t​i​o​n​ ​e​f​f​e​c​t​s​ ​f​o​r​ ​R​e​a​c​t​,​ ​S​v​e​l​t​e​ ​a​n​d​ ​V​u​e​.
 		 */
@@ -198,14 +200,6 @@ type RootTranslation = {
 		 * P​i​ ​e​x​t​e​n​s​i​o​n​ ​t​h​a​t​ ​l​i​s​t​s​ ​a​ ​p​r​o​v​i​d​e​r​’​s​ ​m​o​d​e​l​s​ ​a​n​d​ ​a​d​d​s​ ​O​p​e​n​R​o​u​t​e​r​ ​m​e​t​a​d​a​t​a​.
 		 */
 		piModelsMetadata: string
-		/**
-		 * P​i​ ​e​x​t​e​n​s​i​o​n​ ​f​o​r​ ​s​e​n​d​i​n​g​ ​f​o​l​l​o​w​-​u​p​ ​m​e​s​s​a​g​e​s​ ​w​i​t​h​ ​T​a​b​.
-		 */
-		piTabFollowUp: string
-		/**
-		 * P​i​ ​e​x​t​e​n​s​i​o​n​ ​t​h​a​t​ ​s​h​o​r​t​e​n​s​ ​t​h​e​ ​c​o​l​l​a​p​s​e​d​ ​d​i​s​p​l​a​y​ ​o​f​ ​v​e​r​b​o​s​e​ ​t​o​o​l​ ​r​e​s​u​l​t​s​.
-		 */
-		piUiFinetune: string
 		/**
 		 * f​i​s​h​ ​s​h​e​l​l​ ​u​t​i​l​i​t​i​e​s​ ​f​o​r​ ​a​r​c​h​i​v​e​s​ ​a​n​d​ ​s​y​s​t​e​m​ ​m​a​n​a​g​e​m​e​n​t​.
 		 */
@@ -240,14 +234,6 @@ type RootTranslation = {
 		 * Q​u​e​r​y​ ​C​h​e​c​k​ ​L​a​n​g​u​a​g​e​,​ ​a​ ​s​m​a​l​l​ ​e​x​p​r​e​s​s​i​o​n​ ​l​a​n​g​u​a​g​e​ ​f​o​r​ ​a​c​c​e​s​s​ ​c​o​n​t​r​o​l​ ​c​h​e​c​k​s​.
 		 */
 		qcl: string
-		/**
-		 * T​e​r​m​i​n​a​l​ ​c​o​n​t​r​o​l​:​ ​c​u​r​s​o​r​,​ ​c​o​l​o​r​s​ ​a​n​d​ ​t​e​x​t​.
-		 */
-		term: string
-		/**
-		 * M​a​g​n​e​t​i​c​-​s​t​y​l​e​ ​f​l​o​a​t​i​n​g​ ​b​u​b​b​l​e​ ​p​i​c​k​e​r​ ​f​o​r​ ​F​l​u​t​t​e​r​.
-		 */
-		flMagnetic: string
 		/**
 		 * W​e​b​D​A​V​ ​c​l​i​e​n​t​,​ ​a​ ​m​a​i​n​t​a​i​n​e​d​ ​f​o​r​k​ ​o​f​ ​w​e​b​d​a​v​_​c​l​i​e​n​t​.
 		 */
@@ -435,6 +421,16 @@ export type TranslationFunctions = {
 			 */
 			description: () => LocalizedString
 		}
+		mosaicit: {
+			/**
+			 * On-device privacy redaction for screenshots and photos.
+			 */
+			tagline: () => LocalizedString
+			/**
+			 * Detects names, phones, addresses, IDs, QR codes, faces and more without OCR or network access, with five non-reversible redaction styles and a Rust CLI.
+			 */
+			description: () => LocalizedString
+		}
 		mmetrics: {
 			/**
 			 * Apple Silicon system monitor for the menu bar.
@@ -472,17 +468,9 @@ export type TranslationFunctions = {
 		 */
 		title: () => LocalizedString
 		/**
-		 * Server-side agent for ServerBox. Needed for push notifications, widgets and the watch app; also serves a web panel.
-		 */
-		monitor: () => LocalizedString
-		/**
 		 * A lightweight programming language written in Rust, with a VM and a native compiler backend.
 		 */
 		lk: () => LocalizedString
-		/**
-		 * OpenRouter models, updated daily, with price and context comparison.
-		 */
-		ormc: () => LocalizedString
 		/**
 		 * Liquid glass and refraction effects for React, Svelte and Vue.
 		 */
@@ -499,14 +487,6 @@ export type TranslationFunctions = {
 		 * Pi extension that lists a provider’s models and adds OpenRouter metadata.
 		 */
 		piModelsMetadata: () => LocalizedString
-		/**
-		 * Pi extension for sending follow-up messages with Tab.
-		 */
-		piTabFollowUp: () => LocalizedString
-		/**
-		 * Pi extension that shortens the collapsed display of verbose tool results.
-		 */
-		piUiFinetune: () => LocalizedString
 		/**
 		 * fish shell utilities for archives and system management.
 		 */
@@ -541,14 +521,6 @@ export type TranslationFunctions = {
 		 * Query Check Language, a small expression language for access control checks.
 		 */
 		qcl: () => LocalizedString
-		/**
-		 * Terminal control: cursor, colors and text.
-		 */
-		term: () => LocalizedString
-		/**
-		 * Magnetic-style floating bubble picker for Flutter.
-		 */
-		flMagnetic: () => LocalizedString
 		/**
 		 * WebDAV client, a maintained fork of webdav_client.
 		 */

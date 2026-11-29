@@ -29,9 +29,11 @@ can load it. `avatars/` and `logos/` belong to the profile, not the site.
   plain CSS (no Tailwind), npm with a committed lockfile. Start from
   `~/proj/mac-power-metric/website`, the leaner of the two (only svelte, vite,
   typesafe-i18n, typescript, @types/node); `~/proj/mfuse/website` carries unused deps.
-- **Style** — the MFuse / MMetrics monochrome look: Cabinet Grotesk, 12px containers,
-  pill buttons, light and dark via `prefers-color-scheme`. Per-project accent colors are
-  fine where they come from the project itself.
+- **Style** — aligned with the ServerBox / MosaicIt website family: Bricolage Grotesque
+  (display) + Plus Jakarta Sans (body) + JetBrains Mono, plum-tinted neutrals with the
+  ServerBox brand accent (`#880e4f` light / `#e8609c` dark), frosted sticky pill navigation,
+  14px containers, pill buttons, light and dark via `prefers-color-scheme`. Per-project
+  accent bars remain where they come from the project's own icon.
 - **Locales** — `en` (base), `zh-CN`, `hi`, `es`, `ar`: the five most spoken languages
   (Ethnologue 2025, total speakers). Copy from the MMetrics site:
   - `meta.dir` per locale; `ar` is RTL, so the page sets `<html dir>`.
@@ -53,16 +55,15 @@ can load it. `avatars/` and `logos/` belong to the profile, not the site.
 | Project | Repo | Site | What it is |
 |---------|------|------|------------|
 | ServerBox | [flutter_server_box](https://github.com/lollipopkit/flutter_server_box) | [serverbox.lollipopkit.com](https://serverbox.lollipopkit.com) | Server status and toolbox: SSH terminal, SFTP, Docker, processes, systemd, charts. Flutter; iOS, Android, desktop. Flagship. |
-| ServerBox Monitor | [flutter_server_box/monitor](https://github.com/lollipopkit/flutter_server_box/tree/main/monitor) | — | Server-side agent for ServerBox. Rust. The old Go repo `server_box_monitor` is superseded. |
+| MosaicIt | [mosaic_it](https://github.com/lollipopkit/mosaic_it) | [mosaic.lollipopkit.com](https://mosaic.lollipopkit.com) | On-device privacy redaction for screenshots and photos without OCR or network access. Flutter + Rust; iOS, Android, desktop. |
 | LLMBox | [flutter_gpt_box](https://github.com/lollipopkit/flutter_gpt_box) | — | Third-party client for the Anthropic/OpenAI/Gemini API. Flutter. Formerly GPTBox. |
 | MMetrics | [MMetrics](https://github.com/lollipopkit/MMetrics) | [mmetrics.lollipopkit.com](https://mmetrics.lollipopkit.com) | Apple Silicon system monitor for the menu bar. Swift, macOS. |
 | MFuse | [mfuse](https://github.com/lollipopkit/mfuse) | [mfuse.lollipopkit.com](https://mfuse.lollipopkit.com) | Mount SFTP, S3, WebDAV, SMB, FTP, NFS, Google Drive in Finder via File Provider. Swift, macOS. |
 | lk | [lk](https://github.com/lollipopkit/lk) | [lang.lollipopkit.com](https://lang.lollipopkit.com) | A lightweight programming language written in Rust. |
-| ORMC | [or-models-compare](https://github.com/lollipopkit/or-models-compare) | [ormc.lollipopkit.com](https://ormc.lollipopkit.com) | OpenRouter models, updated daily, with price and context comparison. |
 | exedev-cli | [exedev-cli](https://github.com/lollipopkit/exedev-cli) | — | Unofficial CLI for exe.dev. Rust. |
 | Liquid Glass | [liquid-glass](https://github.com/lollipopkit/liquid-glass) | [liquid-glass.lollipopkit.com](https://liquid-glass.lollipopkit.com) | Liquid glass / refraction effects for React, Svelte, Vue. |
 
-On the page, ServerBox, MMetrics, MFuse and LLMBox are **Apps** (cards with icons); the
+On the page, ServerBox, MosaicIt, MMetrics, MFuse and LLMBox are **Apps** (cards with icons); the
 rest are **Tools** (compact cards, no icon — none of those repos has one).
 
 `src/lib/projects.ts` also lists other public, non-archived repos that are usable tools or
@@ -75,7 +76,9 @@ the registries too. Left out on purpose:
   example_gen, apple_machine_ids.dart, mcp.dart, boa.dart, lru.dart, async_queue.dart,
   dash_lru.rs, gqcl, nano-db-sdk-go, go-lru-cacher, go-var-listener, gommon,
   sysinfo-api-mcp, icons_finder, code_prompt.rs, fl_build, fvck_adb_mDNS,
-  Gogs-auto-night-theme, gitea-custom, color-inverter, miwifi_auto_get_real_public_ip.
+  Gogs-auto-night-theme, gitea-custom, color-inverter, miwifi_auto_get_real_public_ip,
+  ServerBox Monitor, or-models-compare (ORMC), pi-ui-finetune, pi-tab-follow-up,
+  term, fl_magnetic.
 - Data repos that only feed ServerBox (`shellbox-rootfs`, `ipgeo-shards`),
   `trailbase.skill` (included in `agent-skills`), `gu` (no README), and config repos
   (`dotfiles`, `nvim-cfg`, homebrew taps).
@@ -87,6 +90,8 @@ into `src/assets/icons/`:
 - ServerBox — `assets/app_icon.png` (artwork only), put on a tile by `scripts/tile-icon.py`
   with content scale 0.66. Its macOS icon has a plain white tile with no edge, which
   disappears on a white page.
+- MosaicIt — derived from `website/public/app_icon.png` (1024px full-bleed mosaic), masked to
+  Apple's 824px rounded-square tile with a drop shadow and 1px inner border.
 - MMetrics — `assets/icon/icon.svg`.
 - GPTBox — `assets/app_icon.png` (artwork only), put on a tile by `scripts/tile-icon.py`
   with content scale 0.62. Its macOS icon is still the Flutter placeholder.
@@ -102,9 +107,9 @@ Project data (links, tags, accents) is in `src/lib/projects.ts`; copy is in
 
 ### Libraries (short list)
 
-Dart: fl_lib, redfish, image_hash, term, fl_magnetic, webdav_client_plus (a fork, published
+Dart: fl_lib, redfish, image_hash, webdav_client_plus (a fork, published
 under its own name). Rust: ntex-basicauth,
-ntex-ratelimiter, qcl. Go: exa.
+ntex-ratelimiter, qcl. Go: exa. JavaScript: sea-glass.
 
 A library links to its pub.dev / crates.io page only when that page is this repo's
 package; check the registry's repository field before linking, since short names are often
@@ -114,8 +119,8 @@ someone else's.
 
 The footer links GitHub (https://github.com/lollipopkit), the blog
 (https://blog.lollipopkit.com), the status page (https://up.lolli.tech, Uptimer; its source
-is private) and the CDN (https://cdn.lollipopkit.com, the old root page with the downloads). ORMC is a Tools
-card. The owner chose not to link the LGBT+ Avatar Gen (https://tsag.lpkt.cn) or JWT
+is private) and the CDN (https://cdn.lollipopkit.com, the old root page with the downloads).
+The owner chose not to link the LGBT+ Avatar Gen (https://tsag.lpkt.cn) or JWT
 (https://jwt.lpkt.cn) sites that the current root page lists.
 
 The old download paths, `/serverbox` and `/gptbox`, redirect to the CDN (see below).
@@ -126,8 +131,7 @@ A zone Redirect Rule sends `cdn.lollipopkit.com/donate` and everything under it 
 `https://lollipopkit.com/donate` (301), so the apps' and READMEs' old links land here.
 
 To confirm with the owner before listing: `ipgeo.lollipopkit.com` (the ipgeo-shards data,
-Pages project `ipgeo-shards`), `sbmd.lollipopkit.com` (the ServerBox Monitor web panel,
-Pages project `sbmd`, built from `flutter_server_box/monitor/frontend`).
+Pages project `ipgeo-shards`).
 
 ## Domain and deployment
 

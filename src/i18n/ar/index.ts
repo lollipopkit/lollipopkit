@@ -44,6 +44,11 @@ const ar: Translation = {
       description:
         'رسوم بيانية لحالة المعالج والمستشعرات ومعالج الرسوميات وغيرها، مع طرفية SSH وSFTP وDocker والعمليات والخدمات وS.M.A.R.T. في تطبيق واحد.',
     },
+    mosaicit: {
+      tagline: 'إخفاء البيانات الخاصة محليًا للقطات الشاشة والصور.',
+      description:
+        'يكتشف الأسماء وأرقام الهواتف والعناوين والهويات ورموز QR والوجوه وغيرها دون OCR أو اتصال بالشبكة، مع خمسة أنماط غير قابلة للعكس وأداة سطر أوامر بـ Rust.',
+    },
     mmetrics: {
       tagline: 'مراقب نظام لـ Apple Silicon في شريط القوائم.',
       description:
@@ -62,16 +67,11 @@ const ar: Translation = {
   },
   tools: {
     title: 'الأدوات',
-    monitor:
-      'وكيل يعمل على الخادم لـ ServerBox. مطلوب للإشعارات الفورية والأدوات المصغّرة وتطبيق الساعة، ويقدّم أيضًا لوحة ويب.',
     lk: 'لغة برمجة خفيفة مكتوبة بـ Rust، مع آلة افتراضية وواجهة خلفية للترجمة الأصلية.',
-    ormc: 'نماذج OpenRouter، محدّثة يوميًا، مع مقارنة الأسعار وطول السياق.',
     liquidGlass: 'تأثيرات الزجاج السائل والانكسار لـ React وSvelte وVue.',
     exedevCli: 'واجهة سطر أوامر غير رسمية لـ exe.dev.',
     agentSkills: 'مهارات للوكلاء لـ TrailBase والتسليم والمستندات المرتبطة وغيرها.',
     piModelsMetadata: 'إضافة لـ Pi تعرض نماذج المزوّد وتضيف إليها بيانات OpenRouter الوصفية.',
-    piTabFollowUp: 'إضافة لـ Pi لإرسال رسائل المتابعة بمفتاح Tab.',
-    piUiFinetune: 'إضافة لـ Pi تختصر العرض المطوي لنتائج الأدوات الطويلة.',
     utilsFish: 'أدوات لصدفة fish للتعامل مع الأرشيفات وإدارة النظام.',
   },
   libraries: {
@@ -82,8 +82,6 @@ const ar: Translation = {
     ntexBasicauth: 'وسيط مصادقة Basic لـ ntex.',
     ntexRatelimiter: 'وسيط لتحديد معدل الطلبات لـ ntex.',
     qcl: 'Query Check Language، لغة تعبيرات صغيرة لفحوص التحكم في الوصول.',
-    term: 'التحكم في الطرفية: المؤشر والألوان والنص.',
-    flMagnetic: 'منتقي فقاعات عائمة بأسلوب Magnetic لـ Flutter.',
     webdavClient: 'عميل WebDAV، نسخة متفرعة مُصانة من webdav_client.',
     exaGo: 'SDK لواجهة بحث Exa.',
     seaGlass: 'نظام تصميم بأسلوب الزجاج.',

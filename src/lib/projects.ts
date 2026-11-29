@@ -16,7 +16,7 @@ export interface Listed {
 
 export interface App extends Listed {
   /** The key under `apps` in the translations. */
-  key: 'serverbox' | 'mmetrics' | 'mfuse' | 'llmbox'
+  key: 'serverbox' | 'mosaicit' | 'mmetrics' | 'mfuse' | 'llmbox'
   /** A file name in `src/assets/icons/`: SVG when the project has one, PNG otherwise. */
   icon: string
   site?: string
@@ -30,17 +30,7 @@ export interface App extends Listed {
 
 export interface Tool extends Listed {
   /** The key under `tools` in the translations. */
-  key:
-    | 'monitor'
-    | 'lk'
-    | 'utilsFish'
-    | 'exedevCli'
-    | 'ormc'
-    | 'piModelsMetadata'
-    | 'liquidGlass'
-    | 'agentSkills'
-    | 'piTabFollowUp'
-    | 'piUiFinetune'
+  key: 'lk' | 'utilsFish' | 'exedevCli' | 'piModelsMetadata' | 'liquidGlass' | 'agentSkills'
   site?: string
   repo: string
   tags: string[]
@@ -54,8 +44,6 @@ export interface Library extends Listed {
     | 'imageHash'
     | 'flLib'
     | 'redfish'
-    | 'term'
-    | 'flMagnetic'
     | 'ntexBasicauth'
     | 'ntexRatelimiter'
     | 'exaGo'
@@ -76,6 +64,17 @@ export const apps: App[] = [
     tags: ['iOS', 'Android', 'macOS', 'Linux', 'Windows', 'Flutter'],
     accent: '#8bc34a',
     featured: true,
+  },
+  {
+    key: 'mosaicit',
+    name: 'MosaicIt',
+    icon: 'mosaicit.png',
+    site: 'https://mosaic.lollipopkit.com',
+    repo: `${gh}/mosaic_it`,
+    language: 'Dart',
+    license: 'AGPL-3.0',
+    tags: ['iOS', 'Android', 'macOS', 'Linux', 'Windows', 'Flutter'],
+    accent: '#c93948',
   },
   {
     key: 'mmetrics',
@@ -114,14 +113,6 @@ export const apps: App[] = [
 
 export const tools: Tool[] = [
   {
-    key: 'monitor',
-    name: 'ServerBox Monitor',
-    repo: `${gh}/flutter_server_box/tree/main/monitor`,
-    language: 'Rust',
-    license: 'AGPL-3.0',
-    tags: [],
-  },
-  {
     key: 'lk',
     name: 'lk',
     site: 'https://lang.lollipopkit.com',
@@ -145,15 +136,6 @@ export const tools: Tool[] = [
     language: 'Rust',
     license: 'OSL-3.0',
     tags: [],
-  },
-  {
-    key: 'ormc',
-    name: 'ORMC',
-    site: 'https://ormc.lollipopkit.com',
-    repo: `${gh}/or-models-compare`,
-    language: 'JavaScript',
-    license: 'GPL-3.0',
-    tags: ['OpenRouter'],
   },
   {
     key: 'piModelsMetadata',
@@ -180,22 +162,6 @@ export const tools: Tool[] = [
     license: null,
     tags: ['Codex'],
   },
-  {
-    key: 'piTabFollowUp',
-    name: 'pi-tab-follow-up',
-    repo: `${gh}/pi-tab-follow-up`,
-    language: 'TypeScript',
-    license: 'OSL-3.0',
-    tags: ['Pi'],
-  },
-  {
-    key: 'piUiFinetune',
-    name: 'pi-ui-finetune',
-    repo: `${gh}/pi-ui-finetune`,
-    language: 'TypeScript',
-    license: 'OSL-3.0',
-    tags: ['Pi'],
-  },
 ]
 
 export const libraries: Library[] = [
@@ -217,14 +183,6 @@ export const libraries: Library[] = [
   },
   { key: 'flLib', name: 'fl_lib', language: 'Dart', license: 'GPL-3.0', href: `${gh}/fl_lib` },
   { key: 'redfish', name: 'redfish', language: 'Dart', license: 'Apache-2.0', href: `${gh}/redfish` },
-  { key: 'term', name: 'term', language: 'Dart', license: 'MIT', href: 'https://pub.dev/packages/term' },
-  {
-    key: 'flMagnetic',
-    name: 'fl_magnetic',
-    language: 'Dart',
-    license: 'Apache-2.0',
-    href: 'https://pub.dev/packages/fl_magnetic',
-  },
   {
     key: 'ntexBasicauth',
     name: 'ntex-basicauth',

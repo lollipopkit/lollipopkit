@@ -29,6 +29,7 @@
   }
 
   let isMounted = $state(false)
+  let appColumns = $state(3)
 
   const listed = [...apps, ...tools, ...libraries]
   const languages = optionsOf(listed, 'language')
@@ -42,6 +43,13 @@
   )
 
   const visibleApps = $derived(applyFilters(apps, filters))
+  const appMasonryColumns = $derived.by(() => {
+    const cols: (typeof apps)[] = Array.from({ length: appColumns }, () => [])
+    visibleApps.forEach((app, index) => {
+      cols[index % appColumns].push(app)
+    })
+    return cols
+  })
   const visibleTools = $derived(applyFilters(tools, filters))
   const libraryGroups = $derived.by(() => {
     const visible = applyFilters(libraries, filters)
@@ -68,7 +76,21 @@
     // Drops query values `readFilters` rejected, so the URL matches what is shown.
     syncFiltersToUrl(filters)
 
+    const mobile = window.matchMedia('(max-width: 640px)')
+    const tablet = window.matchMedia('(max-width: 960px)')
+    const syncColumns = () => {
+      appColumns = mobile.matches ? 1 : tablet.matches ? 2 : 3
+    }
+    syncColumns()
+    mobile.addEventListener('change', syncColumns)
+    tablet.addEventListener('change', syncColumns)
+
     isMounted = true
+
+    return () => {
+      mobile.removeEventListener('change', syncColumns)
+      tablet.removeEventListener('change', syncColumns)
+    }
   })
 
   $effect(() => {
@@ -86,15 +108,17 @@
 {#if isMounted}
   <main class="site">
     <header class="site-nav" id="top">
-      <a class="brand" href="#top">
+      <a class="brand" href="#top" dir="ltr">
         <img src="/favicon.png" alt="" width="22" height="22" />
         lollipopkit
       </a>
-      <nav>
-        {#if visibleApps.length}<a href="#apps">{$LL.nav.apps()}</a>{/if}
-        {#if visibleTools.length}<a href="#tools">{$LL.nav.tools()}</a>{/if}
-        {#if libraryGroups.length}<a href="#libraries">{$LL.nav.libraries()}</a>{/if}
-      </nav>
+      {#if !isEmpty}
+        <nav>
+          {#if visibleApps.length}<a href="#apps">{$LL.nav.apps()}</a>{/if}
+          {#if visibleTools.length}<a href="#tools">{$LL.nav.tools()}</a>{/if}
+          {#if libraryGroups.length}<a href="#libraries">{$LL.nav.libraries()}</a>{/if}
+        </nav>
+      {/if}
       <div class="nav-actions">
         <LanguageSelect />
         <a class="nav-cta" href={github}>GitHub</a>
@@ -163,35 +187,39 @@
     <section class="page-section" id="apps">
       <h2 class="section-title">{$LL.apps.title()}</h2>
 
-      <div class="app-grid">
-        {#each visibleApps as app (app.key)}
-          <article
-            class="app-card"
-            class:featured={app.featured && filters.sort === 'default'}
-            style:--accent={app.accent}
-          >
-            <div class="app-head">
-              <img class="app-icon" src={iconUrl(app.icon)} alt="" width="64" height="64" />
-              <div>
-                <h3>{app.name}</h3>
-                <p class="app-tagline">{$LL.apps[app.key].tagline()}</p>
-              </div>
-            </div>
-            <p class="card-description">{$LL.apps[app.key].description()}</p>
-            <ul class="tags">
-              {#each [...app.tags, app.language, app.license].filter(Boolean) as tag}
-                <li dir="ltr">{tag}</li>
-              {/each}
-            </ul>
-            <div class="app-actions">
-              {#if app.site}
-                <a class="btn btn-primary" href={app.site}>{$LL.links.website()}</a>
-              {/if}
-              <a class="btn" class:btn-primary={!app.site} class:btn-secondary={app.site} href={app.repo}>
-                {$LL.links.source()}
-              </a>
-            </div>
-          </article>
+      <div class="app-masonry" style:--app-cols={appColumns}>
+        {#each appMasonryColumns as column, colIndex (colIndex)}
+          <div class="app-masonry-col">
+            {#each column as app (app.key)}
+              <article
+                class="app-card"
+                class:featured={app.featured && !isFiltered}
+                style:--accent={app.accent}
+              >
+                <div class="app-head">
+                  <img class="app-icon" src={iconUrl(app.icon)} alt="" width="44" height="44" />
+                  <div>
+                    <h3>{app.name}</h3>
+                    <p class="app-tagline">{$LL.apps[app.key].tagline()}</p>
+                  </div>
+                </div>
+                <p class="card-description">{$LL.apps[app.key].description()}</p>
+                <ul class="tags">
+                  {#each [...app.tags, app.language, app.license].filter(Boolean) as tag}
+                    <li dir="ltr">{tag}</li>
+                  {/each}
+                </ul>
+                <div class="app-actions">
+                  {#if app.site}
+                    <a class="btn btn-primary" href={app.site}>{$LL.links.website()}</a>
+                  {/if}
+                  <a class="btn" class:btn-primary={!app.site} class:btn-secondary={app.site} href={app.repo}>
+                    {$LL.links.source()}
+                  </a>
+                </div>
+              </article>
+            {/each}
+          </div>
         {/each}
       </div>
     </section>

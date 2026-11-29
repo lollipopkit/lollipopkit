@@ -41,4 +41,17 @@ export const donations: Donation[] = [
   { name: '**杭', currency: 'CNY', amount: 8.88 },
   { name: 'Maxi Barg', currency: 'USD', amount: 20 },
   { name: 'CR4SH3UR', currency: 'USD', amount: 10 },
+  { name: '*宇', currency: 'CNY', amount: 18 },
+  { name: '**阳', currency: 'CNY', amount: 66.66 },
+  { name: '*龙', currency: 'CNY', amount: 50 },
 ]
+
+const cnyRate: Record<Donation['currency'], number> = {
+  CNY: 1,
+  USD: 7.2,
+}
+
+/** Descending by approximate CNY value; equal amounts keep arrival order. */
+export const donationsByAmount: Donation[] = [...donations].sort(
+  (a, b) => b.amount * cnyRate[b.currency] - a.amount * cnyRate[a.currency],
+)
