@@ -261,6 +261,10 @@ type RootTranslation = {
 		 */
 		privacy: string
 		/**
+		 * T​e​r​m​s
+		 */
+		terms: string
+		/**
 		 * S​p​o​n​s​o​r
 		 */
 		sponsor: string
@@ -272,6 +276,16 @@ type RootTranslation = {
 		title: string
 		/**
 		 * H​o​w​ ​l​o​l​l​i​p​o​p​k​i​t​.​c​o​m​ ​a​n​d​ ​l​o​l​l​i​p​o​p​k​i​t​'​s​ ​a​p​p​s​ ​h​a​n​d​l​e​ ​y​o​u​r​ ​d​a​t​a​,​ ​i​n​c​l​u​d​i​n​g​ ​G​o​o​g​l​e​ ​u​s​e​r​ ​d​a​t​a​.
+		 */
+		description: string
+	}
+	terms: {
+		/**
+		 * T​e​r​m​s​ ​o​f​ ​S​e​r​v​i​c​e​ ​—​ ​l​o​l​l​i​p​o​p​k​i​t
+		 */
+		title: string
+		/**
+		 * T​e​r​m​s​ ​o​f​ ​s​e​r​v​i​c​e​,​ ​r​e​f​u​n​d​ ​p​o​l​i​c​y​,​ ​a​n​d​ ​c​a​n​c​e​l​l​a​t​i​o​n​ ​p​o​l​i​c​y​ ​f​o​r​ ​l​o​l​l​i​p​o​p​k​i​t​.​c​o​m​ ​a​n​d​ ​L​O​L​L​I​P​O​P​K​I​T​ ​L​L​C​ ​s​e​r​v​i​c​e​s​.
 		 */
 		description: string
 	}
@@ -572,6 +586,10 @@ export type TranslationFunctions = {
 		 */
 		privacy: () => LocalizedString
 		/**
+		 * Terms
+		 */
+		terms: () => LocalizedString
+		/**
 		 * Sponsor
 		 */
 		sponsor: () => LocalizedString
@@ -583,6 +601,16 @@ export type TranslationFunctions = {
 		title: () => LocalizedString
 		/**
 		 * How lollipopkit.com and lollipopkit's apps handle your data, including Google user data.
+		 */
+		description: () => LocalizedString
+	}
+	terms: {
+		/**
+		 * Terms of Service — lollipopkit
+		 */
+		title: () => LocalizedString
+		/**
+		 * Terms of service, refund policy, and cancellation policy for lollipopkit.com and LOLLIPOPKIT LLC services.
 		 */
 		description: () => LocalizedString
 	}

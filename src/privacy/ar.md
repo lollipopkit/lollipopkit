@@ -41,4 +41,4 @@
 
 ## التواصل
 
-للاستفسار عن هذه السياسة، افتح issue في مستودع التطبيق المعني، والمستودعات مدرجة في [github.com/lollipopkit](https://github.com/lollipopkit).
+يُدار موقع `lollipopkit.com` بواسطة **LOLLIPOPKIT LLC**. لاستفسارات الخصوصية أو لطلب تعديل أو حذف اسمك الظاهر في `/sponsor` (أو أي طلب آخر متعلق ببياناتك)، راسل [support@lollipopkit.com](mailto:support@lollipopkit.com) أو افتح issue في مستودع التطبيق المعني عبر [github.com/lollipopkit](https://github.com/lollipopkit).

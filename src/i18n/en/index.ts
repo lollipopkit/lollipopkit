@@ -89,12 +89,18 @@ const en: BaseTranslation = {
     blog: 'Blog',
     status: 'Status',
     privacy: 'Privacy',
+    terms: 'Terms',
     sponsor: 'Sponsor',
   },
   privacy: {
     title: 'Privacy Policy — lollipopkit',
     description:
       'How lollipopkit.com and lollipopkit\'s apps handle your data, including Google user data.',
+  },
+  terms: {
+    title: 'Terms of Service — lollipopkit',
+    description:
+      'Terms of service, refund policy, and cancellation policy for lollipopkit.com and LOLLIPOPKIT LLC services.',
   },
   sponsor: {
     title: 'Sponsor — lollipopkit',

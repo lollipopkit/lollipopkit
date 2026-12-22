@@ -90,12 +90,18 @@ const es: Translation = {
     blog: 'Blog',
     status: 'Estado',
     privacy: 'Privacidad',
+    terms: 'Términos',
     sponsor: 'Patrocinar',
   },
   privacy: {
     title: 'Política de privacidad — lollipopkit',
     description:
       'Cómo lollipopkit.com y las aplicaciones de lollipopkit tratan tus datos, incluidos los datos de usuario de Google.',
+  },
+  terms: {
+    title: 'Términos de servicio — lollipopkit',
+    description:
+      'Términos de servicio, política de reembolsos y política de cancelación de lollipopkit.com y LOLLIPOPKIT LLC.',
   },
   sponsor: {
     title: 'Patrocinar — lollipopkit',

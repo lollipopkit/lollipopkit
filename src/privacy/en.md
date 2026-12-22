@@ -39,4 +39,4 @@ Changes to this policy are published on this page with an updated effective date
 
 ## Contact
 
-For questions about this policy, open an issue in the repository of the app concerned, listed at [github.com/lollipopkit](https://github.com/lollipopkit).
+`lollipopkit.com` is operated by **LOLLIPOPKIT LLC**. For privacy questions, or to request editing or deletion of your display name on `/sponsor` (or any other data rights request), email [support@lollipopkit.com](mailto:support@lollipopkit.com) or open an issue in the relevant repository at [github.com/lollipopkit](https://github.com/lollipopkit).

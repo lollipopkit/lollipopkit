@@ -3,6 +3,7 @@
   import LL from './i18n/i18n-svelte'
   import { activateLocale, chooseLocale, getInitialLocale } from './lib/i18n'
   import LanguageSelect from './lib/LanguageSelect.svelte'
+  import SiteFooter from './lib/SiteFooter.svelte'
   import {
     alipayUrl,
     formatSponsorAmount,
@@ -344,10 +345,4 @@
   </ul>
 </main>
 
-<footer class="site-footer">
-  <span dir="ltr">© 2026 lollipopkit</span>
-  <div class="footer-links">
-    <a href="/" dir="ltr">lollipopkit.com</a>
-    <a href="https://github.com/lollipopkit">GitHub</a>
-  </div>
-</footer>
+<SiteFooter />

@@ -3,6 +3,7 @@
   import LL from './i18n/i18n-svelte'
   import { activateLocale, chooseLocale, getInitialLocale } from './lib/i18n'
   import LanguageSelect from './lib/LanguageSelect.svelte'
+  import SiteFooter from './lib/SiteFooter.svelte'
   import { iconUrl } from './lib/icons'
   import { apps, libraries, tools } from './lib/projects'
   import {
@@ -17,10 +18,6 @@
   } from './lib/filters'
 
   const github = 'https://github.com/lollipopkit'
-  const blog = 'https://blog.lollipopkit.com'
-  const cdn = 'https://cdn.lollipopkit.com'
-  // Uptimer; its source is private, so only the site is linked.
-  const status = 'https://up.lolli.tech'
 
   const initialLocale = typeof window === 'undefined' ? undefined : getInitialLocale()
 
@@ -279,16 +276,6 @@
 
     {/if}
 
-    <footer class="site-footer">
-      <span dir="ltr">© 2026 lollipopkit</span>
-      <div class="footer-links">
-        <a href={github}>GitHub</a>
-        <a href={blog}>{$LL.footer.blog()}</a>
-        <a href={status}>{$LL.footer.status()}</a>
-        <a href={cdn}>CDN</a>
-        <a href="/sponsor">{$LL.footer.sponsor()}</a>
-        <a href="/privacy">{$LL.footer.privacy()}</a>
-      </div>
-    </footer>
+    <SiteFooter />
   </main>
 {/if}

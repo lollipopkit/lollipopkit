@@ -90,12 +90,18 @@ const ar: Translation = {
     blog: 'المدونة',
     status: 'الحالة',
     privacy: 'الخصوصية',
+    terms: 'الشروط',
     sponsor: 'الرعاية',
   },
   privacy: {
     title: 'سياسة الخصوصية — lollipopkit',
     description:
       'كيف يتعامل موقع lollipopkit.com وتطبيقات lollipopkit مع بياناتك، بما في ذلك بيانات مستخدمي Google.',
+  },
+  terms: {
+    title: 'شروط الخدمة — lollipopkit',
+    description:
+      'شروط الخدمة وسياسة الاسترداد والإلغاء لموقع lollipopkit.com وخدمات LOLLIPOPKIT LLC.',
   },
   sponsor: {
     title: 'الرعاية — lollipopkit',

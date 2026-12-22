@@ -86,12 +86,17 @@ const zhCN: Translation = {
     blog: '博客',
     status: '服务状态',
     privacy: '隐私政策',
+    terms: '服务条款',
     sponsor: '赞助',
   },
   privacy: {
     title: '隐私政策 — lollipopkit',
     description:
       'lollipopkit.com 及 lollipopkit 的应用如何处理你的数据，包括 Google 用户数据。',
+  },
+  terms: {
+    title: '服务条款 — lollipopkit',
+    description: 'lollipopkit.com 及 LOLLIPOPKIT LLC 服务的条款、退款与取消订阅政策。',
   },
   sponsor: {
     title: '赞助 — lollipopkit',

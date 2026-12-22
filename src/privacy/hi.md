@@ -41,4 +41,4 @@
 
 ## संपर्क
 
-इस नीति के बारे में प्रश्नों के लिए, संबंधित ऐप के रिपॉज़िटरी में एक issue खोलें, जिनकी सूची [github.com/lollipopkit](https://github.com/lollipopkit) पर है।
+`lollipopkit.com` का संचालन **LOLLIPOPKIT LLC** द्वारा किया जाता है। गोपनीयता प्रश्नों के लिए, या `/sponsor` सूची में अपने प्रदर्शित नाम को बदलने/हटाने (या अन्य डेटा अधिकार अनुरोध) के लिए [support@lollipopkit.com](mailto:support@lollipopkit.com) पर ईमेल करें या [github.com/lollipopkit](https://github.com/lollipopkit) पर संबंधित रिपॉज़िटरी में issue खोलें।

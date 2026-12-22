@@ -90,12 +90,18 @@ const hi: Translation = {
     blog: 'ब्लॉग',
     status: 'स्थिति',
     privacy: 'गोपनीयता',
+    terms: 'शर्तें',
     sponsor: 'प्रायोजित करें',
   },
   privacy: {
     title: 'गोपनीयता नीति — lollipopkit',
     description:
       'lollipopkit.com और lollipopkit के ऐप्स आपके डेटा को कैसे संभालते हैं, जिसमें Google उपयोगकर्ता डेटा भी शामिल है।',
+  },
+  terms: {
+    title: 'सेवा की शर्तें — lollipopkit',
+    description:
+      'lollipopkit.com और LOLLIPOPKIT LLC सेवाओं के लिए सेवा की शर्तें, रिफ़ंड और रद्दीकरण नीति।',
   },
   sponsor: {
     title: 'प्रायोजित करें — lollipopkit',

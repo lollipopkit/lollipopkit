@@ -29,6 +29,7 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, 'index.html'),
         privacy: path.resolve(__dirname, 'privacy.html'),
+        terms: path.resolve(__dirname, 'terms.html'),
         sponsor: path.resolve(__dirname, 'sponsor.html'),
       },
     },

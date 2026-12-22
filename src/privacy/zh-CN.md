@@ -39,4 +39,4 @@
 
 ## 联系方式
 
-如对本政策有疑问，请在相关应用的仓库中提交 issue，仓库列表见 [github.com/lollipopkit](https://github.com/lollipopkit)。
+`lollipopkit.com` 由 **LOLLIPOPKIT LLC** 运营。如对本政策有疑问，或需要修改/删除你在 `/sponsor` 公开榜单中的展示名称（以及行使其他数据权利），请发送邮件至 [support@lollipopkit.com](mailto:support@lollipopkit.com)，或在相关应用的仓库中提交 issue（见 [github.com/lollipopkit](https://github.com/lollipopkit)）。
