@@ -25,7 +25,7 @@ Los pagos realizados en `/sponsor` son patrocinios voluntarios para apoyar el de
 
 ## Política de cancelación
 
-Puedes cancelar cualquier suscripción activa en cualquier momento a través del Portal de clientes de Stripe o escribiendo a [support@lollipopkit.com](mailto:support@lollipopkit.com). Salvo indicación contraria, la cancelación surte efecto al final del período de facturación pagado en curso y conservas el acceso hasta entonces sin nuevos cobros. Los períodos parciales no se prorratean ni reembolsan.
+Puedes cancelar cualquier suscripción activa en cualquier momento directamente a través del Portal de clientes de Stripe. Salvo indicación contraria, la cancelación surte efecto al final del período de facturación pagado en curso y conservas el acceso hasta entonces sin nuevos cobros. Los períodos parciales no se prorratean ni reembolsan.
 
 ## Política de reembolsos
 
@@ -45,4 +45,4 @@ Podemos actualizar estos términos periódicamente publicando una versión revis
 
 ## Contacto
 
-Para consultas sobre facturación, reembolsos, cancelaciones o soporte general, escribe a [support@lollipopkit.com](mailto:support@lollipopkit.com).
+Para consultas sobre facturación, reembolsos o soporte general, escribe a [support@lollipopkit.com](mailto:support@lollipopkit.com).

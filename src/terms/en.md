@@ -23,7 +23,7 @@ Payments made on `/sponsor` are voluntary sponsorships supporting the ongoing de
 
 ## Cancellation policy
 
-You may cancel any active subscription at any time via the Stripe Billing Customer Portal or by emailing [support@lollipopkit.com](mailto:support@lollipopkit.com). Unless otherwise stated, cancellation takes effect at the end of the current paid billing period, and you retain access until then with no further renewal charges. Partial billing periods are not prorated or refunded upon cancellation.
+You may cancel any active subscription at any time directly through the Stripe Billing Customer Portal. Unless otherwise stated, cancellation takes effect at the end of the current paid billing period, and you retain access until then with no further renewal charges. Partial billing periods are not prorated or refunded upon cancellation.
 
 ## Refund policy
 
@@ -43,4 +43,4 @@ We may update these terms from time to time by publishing a revised version on t
 
 ## Contact
 
-For billing, refund, cancellation, or general support inquiries, email [support@lollipopkit.com](mailto:support@lollipopkit.com).
+For billing, refund, or general support inquiries, email [support@lollipopkit.com](mailto:support@lollipopkit.com).

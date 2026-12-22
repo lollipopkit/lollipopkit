@@ -36,8 +36,8 @@ can load it. `avatars/` and `logos/` belong to the profile, not the site.
   ServerBox brand accent (`#880e4f` light / `#e8609c` dark), frosted sticky pill navigation,
   14px containers, pill buttons, light and dark via `prefers-color-scheme`. Per-project
   accent bars remain where they come from the project's own icon.
-- **Locales** — `en` (base), `zh-CN`, `hi`, `es`, `ar`: the five most spoken languages
-  (Ethnologue 2025, total speakers). Copy from the MMetrics site:
+- **Locales** — `en` (base), `zh-CN`, `zh-TW`, `ja`, `ko`, `de`, `fr`, `es`, `pt`, `ru`,
+  `hi`, `ar` (12 major global & developer languages). Copy from the MMetrics site:
   - `meta.dir` per locale; `ar` is RTL, so the page sets `<html dir>`.
   - Logical CSS properties (`inset-inline-end`, `padding-inline`, `text-align: start`),
     never hard-coded left/right.

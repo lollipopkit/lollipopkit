@@ -23,7 +23,7 @@ lollipopkit 发布的开源应用和工具遵循各自代码仓库中的开源�
 
 ## 取消订阅政策
 
-你可以随时通过 Stripe 客户门户或发送邮件至 [support@lollipopkit.com](mailto:support@lollipopkit.com) 取消当前有效订阅。除非另有说明，取消将在当前已付费计费周期结束时生效；周期结束前你仍可继续使用，下一周期不再扣费，已生效的当期费用不按比例退款。
+你可以随时直接通过 Stripe 客户门户自助取消当前有效订阅。除非另有说明，取消将在当前已付费计费周期结束时生效；周期结束前你仍可继续使用，下一周期不再扣费，已生效的当期费用不按比例退款。
 
 ## 退款政策
 
@@ -43,4 +43,4 @@ lollipopkit 发布的开源应用和工具遵循各自代码仓库中的开源�
 
 ## 联系方式
 
-如有账单、退款、取消订阅或其他支持问题，请发送邮件至 [support@lollipopkit.com](mailto:support@lollipopkit.com)。
+如有账单、退款或其他支持问题，请发送邮件至 [support@lollipopkit.com](mailto:support@lollipopkit.com)。

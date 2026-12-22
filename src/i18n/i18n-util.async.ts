@@ -7,10 +7,17 @@ import { loadedFormatters, loadedLocales, locales } from './i18n-util.js'
 
 const localeTranslationLoaders = {
 	ar: () => import('./ar/index.js'),
+	de: () => import('./de/index.js'),
 	en: () => import('./en/index.js'),
 	es: () => import('./es/index.js'),
+	fr: () => import('./fr/index.js'),
 	hi: () => import('./hi/index.js'),
+	ja: () => import('./ja/index.js'),
+	ko: () => import('./ko/index.js'),
+	pt: () => import('./pt/index.js'),
+	ru: () => import('./ru/index.js'),
 	'zh-CN': () => import('./zh-CN/index.js'),
+	'zh-TW': () => import('./zh-TW/index.js'),
 }
 
 const updateDictionary = (locale: Locales, dictionary: Partial<Translations>): Translations =>

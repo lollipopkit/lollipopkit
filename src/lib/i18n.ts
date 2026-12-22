@@ -8,8 +8,15 @@ export const defaultLocale = baseLocale
 const declaredLocales: { code: Locales; label: string }[] = [
   { code: 'en', label: 'English' },
   { code: 'zh-CN', label: '简体中文' },
-  { code: 'hi', label: 'हिन्दी' },
+  { code: 'zh-TW', label: '繁體中文' },
+  { code: 'ja', label: '日本語' },
+  { code: 'ko', label: '한국어' },
+  { code: 'de', label: 'Deutsch' },
+  { code: 'fr', label: 'Français' },
   { code: 'es', label: 'Español' },
+  { code: 'pt', label: 'Português' },
+  { code: 'ru', label: 'Русский' },
+  { code: 'hi', label: 'हिन्दी' },
   { code: 'ar', label: 'العربية' },
 ]
 
@@ -22,7 +29,7 @@ export const localeStorageKey = 'lollipopkit.website.locale'
  * bundle has *and* the selector lists.
  *
  * Resolving against the generated bundle alone let a locale nobody declared become the
- * active one — a `fr` bundle left by an earlier build answers `?lang=fr`, and the selector
+ * active one — a `nl` bundle left by an earlier build answers `?lang=nl`, and the selector
  * then holds no entry for the language the page is being shown in.
  */
 function isSupportedLocale(locale: string): locale is Locales {
@@ -31,14 +38,29 @@ function isSupportedLocale(locale: string): locale is Locales {
 
 /**
  * The locale a value asks for, or `undefined` when it asks for one this bundle does not
- * have. A tag it can be resolved from — `zh-TW`, `en-GB` — is resolved, not rejected.
+ * have. A tag it can be resolved from — `zh-HK`, `en-GB` — is resolved, not rejected.
  */
 export function resolveLocale(locale: string | null | undefined): Locales | undefined {
   if (!locale) return undefined
   if (isSupportedLocale(locale)) return locale
 
-  // Match on the language subtag: `es-MX` → `es`, `zh-TW` → `zh-CN`.
-  const language = locale.toLowerCase().split(/[-_]/)[0]
+  const normalized = locale.toLowerCase().replaceAll('_', '-')
+  const exact = locales.find((supported) => supported.code.toLowerCase() === normalized)
+  if (exact) return exact.code
+
+  const parts = normalized.split('-')
+  const language = parts[0]
+
+  // Map Traditional Chinese variants (`zh-TW`, `zh-HK`, `zh-MO`, `zh-Hant`) to `zh-TW`
+  // when available, respecting explicit `Hans` script subtags (`zh-Hans-HK` -> `zh-CN`).
+  if (language === 'zh') {
+    const isTraditional =
+      parts.includes('hant') ||
+      (!parts.includes('hans') && parts.some((p) => p === 'tw' || p === 'hk' || p === 'mo'))
+    const target = isTraditional ? 'zh-TW' : 'zh-CN'
+    if (isSupportedLocale(target)) return target
+  }
+
   return locales.find((supported) => supported.code.toLowerCase().split('-')[0] === language)?.code
 }
 
@@ -51,7 +73,7 @@ export function normalizeLocale(locale: string | null | undefined): Locales {
  * stored, then the browser.
  *
  * A value none of them can be resolved from is skipped rather than answered with the
- * default — a bookmarked `?lang=fr`, or `fr` left in storage by an earlier build, would
+ * default — a bookmarked `?lang=nl`, or `nl` left in storage by an earlier build, would
  * otherwise stand in for a preference and keep a browser set to a supported locale from
  * being read at all.
  */
@@ -64,7 +86,7 @@ export function getInitialLocale() {
   if (storedLocale) return storedLocale
 
   // Every language the browser lists, in the order it lists them: reading only the first
-  // one answered `['fr-FR', 'zh-CN']` with the default, because an unsupported first entry
+  // one answered `['nl-NL', 'zh-CN']` with the default, because an unsupported first entry
   // stood in for the whole preference list.
   const browserLocales = navigator.languages?.length ? navigator.languages : [navigator.language]
   for (const browserLocale of browserLocales) {

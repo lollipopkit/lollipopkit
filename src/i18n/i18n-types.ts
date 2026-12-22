@@ -7,10 +7,17 @@ export type BaseLocale = 'en'
 
 export type Locales =
 	| 'ar'
+	| 'de'
 	| 'en'
 	| 'es'
+	| 'fr'
 	| 'hi'
+	| 'ja'
+	| 'ko'
+	| 'pt'
+	| 'ru'
 	| 'zh-CN'
+	| 'zh-TW'
 
 export type Translation = RootTranslation
 
