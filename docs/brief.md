@@ -7,7 +7,7 @@ Status: the page lists apps, tools and libraries (`src/lib/projects.ts`), filter
 programming language and license and sortable by name (`src/lib/filters.ts`; the state is
 kept in the `language` / `license` / `sort` query parameters). Sorting by stars or last
 update was left out on purpose: it would need a GitHub API call at build time. Live at
-`lollipopkit.com` (Cloudflare Pages, see below). This file is the brief.
+`lollipopkit.com` (Cloudflare Worker + Static Assets + D1, see below). This file is the brief.
 
 `privacy.html` (served at `/privacy`) is the privacy policy for the site and every app,
 and the one the shared Google OAuth consent screen links to. Its text is one Markdown file
@@ -125,10 +125,18 @@ The owner chose not to link the LGBT+ Avatar Gen (https://tsag.lpkt.cn) or JWT
 
 The old download paths, `/serverbox` and `/gptbox`, redirect to the CDN (see below).
 
-`donate.html` (served at `/donate`) replaces the CDN's donate page. The payment links and
-the donor list are in `src/lib/donate.ts`; a new donation goes at the end of the list.
+`sponsor.html` (served at `/sponsor`; `/donate` redirects here with 301) replaces the
+CDN's old donate page. Historical sponsorships and the Alipay link live in
+`src/lib/sponsor.ts`. Clicking Stripe runs invisible Cloudflare Turnstile verification
+plus per-IP rate limiting (`CHECKOUT_RATE_LIMITER`, 5 req/min) on
+`POST /api/sponsor/checkout`, which creates a one-time Stripe Checkout Session backed by
+a custom-amount USD Price ($1–$10,000, no preset) and optional `sponsor_name` custom
+field (compatible with Stripe Managed Payments). Completed sponsorships are
+recorded into D1 via `POST /api/stripe/webhook` (`checkout.session.completed` and
+`checkout.session.async_payment_succeeded`) and merged on the client from
+`GET /api/sponsors`.
 A zone Redirect Rule sends `cdn.lollipopkit.com/donate` and everything under it to
-`https://lollipopkit.com/donate` (301), so the apps' and READMEs' old links land here.
+`https://lollipopkit.com/sponsor` (301), so old links in apps and READMEs land here.
 
 To confirm with the owner before listing: `ipgeo.lollipopkit.com` (the ipgeo-shards data,
 Pages project `ipgeo-shards`).
@@ -140,21 +148,22 @@ Target: `lollipopkit.com` (root).
 The root used to be a proxied CNAME to `cdn.lolli.tech`, an nginx server that also served
 `/serverbox/`, `/gptbox/` and `/donate/` (download files). Those files are also on
 `cdn.lollipopkit.com`, so `public/_redirects` sends the old download paths there with a
-301; `/donate` is the site's own page. The
+301, and sends `/donate` to `/sponsor` with a 301. The
 old root page linked nothing else under `lollipopkit.com`, and no local repo references
 a bare `lollipopkit.com/<path>`.
 
-Deployed like the MMetrics site: Cloudflare Pages project `lollipopkit`
-(<https://lollipopkit.pages.dev>), connected to `lollipopkit/lollipopkit`, production
-branch `main`, `npm run build` → `dist`, build image v3 with build caching; every other
-branch gets a preview at `<branch>.lollipopkit.pages.dev`. Custom domain: `lollipopkit.com`.
+Deployed as a single Cloudflare Worker (`lollipopkit`) with Workers Static Assets
+(`dist/` via `wrangler.jsonc`, `run_worker_first: ["/api/*"]`), D1 (`lollipopkit-donate`,
+migrations in `migrations/`), and Workers Rate Limiting (`CHECKOUT_RATE_LIMITER`).
+Custom domains: `lollipopkit.com` and `lolli.tech`.
 `.node-version` pins Node 24 for the build: `npm run readme` / `check` run
 `scripts/readme.ts` with Node's built-in type stripping.
-A Pages project cannot switch to another repo, so the move from the archived
-`lollipopkit/lollipopkit-com` created this project; the old `lollipopkit-com` project is deleted.
+Required Worker secrets (stored in 1Password `Dev`):
+- `STRIPE_API_KEY` (`Dev/lollipopkit-com-sponsor-stripe-live-key`, restricted `rk_` with `Checkout Sessions: Write`)
+- `STRIPE_WEBHOOK_SECRET` (`Dev/lollipopkit-com-sponsor-stripe-webhook-secret`)
+- `TURNSTILE_SECRET_KEY` (`Dev/lollipopkit-com-sponsor-turnstile-secret`)
 `www.lollipopkit.com` is a proxied CNAME that a zone Redirect Rule sends to
-`https://lollipopkit.com` (301, path and query kept); it is not a Pages domain, since the
-rule answers first and Pages' HTTP validation of it could never pass.
+`https://lollipopkit.com` (301, path and query kept).
 Cloudflare credentials are in 1Password: the API Credential `Dev/cloudflare` (`credential`,
 `account-id`); pass them through env vars, never print them.
 
@@ -162,9 +171,13 @@ Cloudflare credentials are in 1Password: the API Credential `Dev/cloudflare` (`c
 
 ```bash
 npm install && npm run dev
-npm run check      # tsc against both tsconfig files, README project list up to date
+npm run db:migrate:local
+npm run dev:worker # serves built dist/ + /api/* against local D1
+npm test           # worker unit tests
+npm run check      # tsc against app/node/worker/test tsconfigs, README project list up to date
 npm run readme     # regenerate the README project list
-npm run build      # npm ci, check, vite build
+npm run build      # check + vite build
+npm run deploy     # build + db:migrate:remote + wrangler deploy
 ```
 
 Regenerating `src/i18n/` and checking `.svelte` files both need pinned tools run from

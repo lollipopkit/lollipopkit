@@ -6,7 +6,7 @@
   <br/>
   ✉️ <a href="https://matrix.to/#/!fkiFgqgzKzTOqjLepT:matrix.org?via=matrix.org">Matrix</a> / <a href="https://t.me/lpktg">Telegram</a> / <a href="https://discord.gg/SsVNbRhK7w">Discord</a>
   <br/>
-  🎁 <a href="https://lollipopkit.com/donate">Donate</a>
+  🎁 <a href="https://lollipopkit.com/sponsor">Sponsor</a>
 </div>
 
 <!-- projects:start -->

@@ -261,9 +261,9 @@ type RootTranslation = {
 		 */
 		privacy: string
 		/**
-		 * D​o​n​a​t​e
+		 * S​p​o​n​s​o​r
 		 */
-		donate: string
+		sponsor: string
 	}
 	privacy: {
 		/**
@@ -275,31 +275,55 @@ type RootTranslation = {
 		 */
 		description: string
 	}
-	donate: {
+	sponsor: {
 		/**
-		 * D​o​n​a​t​e​ ​—​ ​l​o​l​l​i​p​o​p​k​i​t
+		 * S​p​o​n​s​o​r​ ​—​ ​l​o​l​l​i​p​o​p​k​i​t
 		 */
 		title: string
 		/**
-		 * S​u​p​p​o​r​t​ ​l​o​l​l​i​p​o​p​k​i​t​'​s​ ​o​p​e​n​-​s​o​u​r​c​e​ ​a​p​p​s​ ​w​i​t​h​ ​a​ ​d​o​n​a​t​i​o​n​.
+		 * S​p​o​n​s​o​r​ ​l​o​l​l​i​p​o​p​k​i​t​'​s​ ​o​p​e​n​-​s​o​u​r​c​e​ ​a​p​p​s​ ​a​n​d​ ​t​o​o​l​s​.
 		 */
 		description: string
 		/**
-		 * D​o​n​a​t​e
+		 * S​p​o​n​s​o​r
 		 */
 		heading: string
 		/**
-		 * l​o​l​l​i​p​o​p​k​i​t​'​s​ ​a​p​p​s​ ​a​n​d​ ​t​o​o​l​s​ ​a​r​e​ ​f​r​e​e​ ​a​n​d​ ​o​p​e​n​ ​s​o​u​r​c​e​.​ ​I​f​ ​t​h​e​y​ ​a​r​e​ ​u​s​e​f​u​l​ ​t​o​ ​y​o​u​,​ ​a​ ​d​o​n​a​t​i​o​n​ ​h​e​l​p​s​ ​f​u​n​d​ ​t​h​e​i​r​ ​d​e​v​e​l​o​p​m​e​n​t​.
+		 * l​o​l​l​i​p​o​p​k​i​t​'​s​ ​a​p​p​s​ ​a​n​d​ ​t​o​o​l​s​ ​(​i​n​c​l​u​d​i​n​g​ ​S​e​r​v​e​r​B​o​x​,​ ​M​o​s​a​i​c​I​t​,​ ​M​M​e​t​r​i​c​s​,​ ​a​n​d​ ​M​F​u​s​e​)​ ​a​r​e​ ​o​p​e​n​ ​s​o​u​r​c​e​.​ ​V​o​l​u​n​t​a​r​y​ ​s​p​o​n​s​o​r​s​h​i​p​s​ ​h​e​l​p​ ​f​u​n​d​ ​o​n​g​o​i​n​g​ ​d​e​v​e​l​o​p​m​e​n​t​ ​a​n​d​ ​m​a​i​n​t​e​n​a​n​c​e​.
 		 */
 		intro: string
 		/**
-		 * D​o​n​o​r​s
+		 * S​p​o​n​s​o​r​s
 		 */
-		donors: string
+		sponsors: string
 		/**
 		 * A​l​i​p​a​y
 		 */
 		alipay: string
+		/**
+		 * V​e​r​i​f​y​i​n​g​…
+		 */
+		verifying: string
+		/**
+		 * T​h​a​n​k​s​ ​f​o​r​ ​s​p​o​n​s​o​r​i​n​g​ ​l​o​l​l​i​p​o​p​k​i​t​.
+		 */
+		thanks: string
+		/**
+		 * U​n​a​b​l​e​ ​t​o​ ​s​t​a​r​t​ ​S​t​r​i​p​e​ ​c​h​e​c​k​o​u​t​.​ ​P​l​e​a​s​e​ ​t​r​y​ ​a​g​a​i​n​.
+		 */
+		checkoutError: string
+		/**
+		 * T​o​o​ ​m​a​n​y​ ​r​e​q​u​e​s​t​s​.​ ​P​l​e​a​s​e​ ​t​r​y​ ​a​g​a​i​n​ ​i​n​ ​a​ ​m​i​n​u​t​e​.
+		 */
+		rateLimited: string
+		/**
+		 * V​o​l​u​n​t​a​r​y​ ​s​p​o​n​s​o​r​s​h​i​p​ ​—​ ​n​o​t​ ​a​ ​t​a​x​-​d​e​d​u​c​t​i​b​l​e​ ​c​h​a​r​i​t​a​b​l​e​ ​d​o​n​a​t​i​o​n​.​ ​F​o​r​ ​r​e​f​u​n​d​s​ ​o​r​ ​q​u​e​s​t​i​o​n​s​,​ ​c​o​n​t​a​c​t​ 
+		 */
+		notePrefix: string
+		/**
+		 * .
+		 */
+		noteSuffix: string
 	}
 }
 
@@ -548,9 +572,9 @@ export type TranslationFunctions = {
 		 */
 		privacy: () => LocalizedString
 		/**
-		 * Donate
+		 * Sponsor
 		 */
-		donate: () => LocalizedString
+		sponsor: () => LocalizedString
 	}
 	privacy: {
 		/**
@@ -562,31 +586,55 @@ export type TranslationFunctions = {
 		 */
 		description: () => LocalizedString
 	}
-	donate: {
+	sponsor: {
 		/**
-		 * Donate — lollipopkit
+		 * Sponsor — lollipopkit
 		 */
 		title: () => LocalizedString
 		/**
-		 * Support lollipopkit's open-source apps with a donation.
+		 * Sponsor lollipopkit's open-source apps and tools.
 		 */
 		description: () => LocalizedString
 		/**
-		 * Donate
+		 * Sponsor
 		 */
 		heading: () => LocalizedString
 		/**
-		 * lollipopkit's apps and tools are free and open source. If they are useful to you, a donation helps fund their development.
+		 * lollipopkit's apps and tools (including ServerBox, MosaicIt, MMetrics, and MFuse) are open source. Voluntary sponsorships help fund ongoing development and maintenance.
 		 */
 		intro: () => LocalizedString
 		/**
-		 * Donors
+		 * Sponsors
 		 */
-		donors: () => LocalizedString
+		sponsors: () => LocalizedString
 		/**
 		 * Alipay
 		 */
 		alipay: () => LocalizedString
+		/**
+		 * Verifying…
+		 */
+		verifying: () => LocalizedString
+		/**
+		 * Thanks for sponsoring lollipopkit.
+		 */
+		thanks: () => LocalizedString
+		/**
+		 * Unable to start Stripe checkout. Please try again.
+		 */
+		checkoutError: () => LocalizedString
+		/**
+		 * Too many requests. Please try again in a minute.
+		 */
+		rateLimited: () => LocalizedString
+		/**
+		 * Voluntary sponsorship — not a tax-deductible charitable donation. For refunds or questions, contact 
+		 */
+		notePrefix: () => LocalizedString
+		/**
+		 * .
+		 */
+		noteSuffix: () => LocalizedString
 	}
 }
 

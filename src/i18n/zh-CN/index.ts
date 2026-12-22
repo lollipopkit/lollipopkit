@@ -86,20 +86,27 @@ const zhCN: Translation = {
     blog: '博客',
     status: '服务状态',
     privacy: '隐私政策',
-    donate: '捐赠',
+    sponsor: '赞助',
   },
   privacy: {
     title: '隐私政策 — lollipopkit',
     description:
       'lollipopkit.com 及 lollipopkit 的应用如何处理你的数据，包括 Google 用户数据。',
   },
-  donate: {
-    title: '捐赠 — lollipopkit',
-    description: '通过捐赠支持 lollipopkit 的开源应用。',
-    heading: '捐赠',
-    intro: 'lollipopkit 的应用和工具都免费开源。如果它们对你有用，捐赠可以支持后续开发。',
-    donors: '捐赠者',
+  sponsor: {
+    title: '赞助 — lollipopkit',
+    description: '通过自愿赞助支持 lollipopkit 的开源应用与工具。',
+    heading: '赞助',
+    intro:
+      'lollipopkit 的应用和工具（如 ServerBox、MosaicIt、MMetrics、MFuse）均开源。自愿赞助可用于支持项目的持续开发与维护。',
+    sponsors: '赞助者',
     alipay: '支付宝',
+    verifying: '正在验证…',
+    thanks: '感谢你赞助 lollipopkit。',
+    checkoutError: '无法发起 Stripe 结账，请稍后重试。',
+    rateLimited: '请求过于频繁，请一分钟后重试。',
+    notePrefix: '自愿赞助，非慈善免税捐款。如误付需退款或有疑问，请联系 ',
+    noteSuffix: '。',
   },
 }
 

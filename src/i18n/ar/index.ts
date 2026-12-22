@@ -90,21 +90,27 @@ const ar: Translation = {
     blog: 'المدونة',
     status: 'الحالة',
     privacy: 'الخصوصية',
-    donate: 'تبرّع',
+    sponsor: 'الرعاية',
   },
   privacy: {
     title: 'سياسة الخصوصية — lollipopkit',
     description:
       'كيف يتعامل موقع lollipopkit.com وتطبيقات lollipopkit مع بياناتك، بما في ذلك بيانات مستخدمي Google.',
   },
-  donate: {
-    title: 'تبرّع — lollipopkit',
-    description: 'ادعم تطبيقات lollipopkit مفتوحة المصدر بتبرّع.',
-    heading: 'تبرّع',
+  sponsor: {
+    title: 'الرعاية — lollipopkit',
+    description: 'ادعم تطبيقات وأدوات lollipopkit مفتوحة المصدر برعاية طوعية.',
+    heading: 'الرعاية',
     intro:
-      'تطبيقات lollipopkit وأدواته مجانية ومفتوحة المصدر. إن كانت مفيدة لك، فالتبرّع يساعد في تمويل تطويرها.',
-    donors: 'المتبرّعون',
+      'تطبيقات وأدوات lollipopkit (مثل ServerBox وMosaicIt وMMetrics وMFuse) مفتوحة المصدر. تساعد الرعاية الطوعية في تمويل تطويرها وصيانتها المستمرة.',
+    sponsors: 'الرعاة',
     alipay: 'Alipay',
+    verifying: 'جارٍ التحقق…',
+    thanks: 'شكراً لرعايتك lollipopkit.',
+    checkoutError: 'تعذّر بدء الدفع عبر Stripe. يرجى المحاولة مجدداً.',
+    rateLimited: 'طلبات كثيرة جداً. يرجى المحاولة بعد دقيقة.',
+    notePrefix: 'رعاية طوعية — ليست تبرعاً خيرياً معفى من الضرائب. للاسترداد أو الاستفسار تواصل عبر ',
+    noteSuffix: '.',
   },
 }
 

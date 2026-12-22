@@ -8,22 +8,30 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:worker": "wrangler dev",
     "typesafe-i18n": "node scripts/i18n.ts --no-watch",
     "readme": "node scripts/readme.ts",
-    "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && node scripts/readme.ts --check",
-    "build": "npm ci && npm run check && vite build",
+    "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.worker.json && tsc --noEmit -p tsconfig.test.json && node scripts/readme.ts --check",
+    "test": "node --test worker/sponsor.test.ts",
+    "build": "npm run check && vite build",
+    "db:migrate:local": "CI=1 wrangler d1 migrations apply lollipopkit-donate --local",
+    "db:migrate:remote": "CI=1 wrangler d1 migrations apply lollipopkit-donate --remote",
+    "deploy": "npm run build && npm run db:migrate:remote && wrangler deploy",
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@sveltejs/vite-plugin-svelte": "^7.2.0",
     "@types/node": "^26.1.2",
     "@typescript/typescript6": "6.0.2",
     "marked": "^18.0.14",
     "svelte": "^5.56.8",
     "typescript": "^7.0.2",
-    "vite": "^8.2.1"
+    "vite": "^8.2.1",
+    "wrangler": "^4.176.2"
   },
   "dependencies": {
+    "stripe": "^23.4.0",
     "typesafe-i18n": "^5.27.1"
   }
 }

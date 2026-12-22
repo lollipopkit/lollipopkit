@@ -90,21 +90,28 @@ const hi: Translation = {
     blog: 'ब्लॉग',
     status: 'स्थिति',
     privacy: 'गोपनीयता',
-    donate: 'दान',
+    sponsor: 'प्रायोजित करें',
   },
   privacy: {
     title: 'गोपनीयता नीति — lollipopkit',
     description:
       'lollipopkit.com और lollipopkit के ऐप्स आपके डेटा को कैसे संभालते हैं, जिसमें Google उपयोगकर्ता डेटा भी शामिल है।',
   },
-  donate: {
-    title: 'दान — lollipopkit',
-    description: 'दान देकर lollipopkit के ओपन-सोर्स ऐप्स का समर्थन करें।',
-    heading: 'दान',
+  sponsor: {
+    title: 'प्रायोजित करें — lollipopkit',
+    description: 'lollipopkit के ओपन-सोर्स ऐप्स और टूल को प्रायोजित करें।',
+    heading: 'प्रायोजित करें',
     intro:
-      'lollipopkit के ऐप्स और टूल मुफ़्त और ओपन सोर्स हैं। अगर ये आपके काम आते हैं, तो दान इनके विकास में मदद करता है।',
-    donors: 'दानदाता',
+      'lollipopkit के ऐप्स और टूल (जैसे ServerBox, MosaicIt, MMetrics और MFuse) ओपन सोर्स हैं। स्वैच्छिक प्रायोजन इनके निरंतर विकास और रखरखाव में मदद करता है।',
+    sponsors: 'प्रायोजक',
     alipay: 'Alipay',
+    verifying: 'सत्यापन हो रहा है…',
+    thanks: 'lollipopkit को प्रायोजित करने के लिए धन्यवाद।',
+    checkoutError: 'Stripe चेकआउट शुरू नहीं हो सका। कृपया पुनः प्रयास करें।',
+    rateLimited: 'बहुत अधिक अनुरोध। कृपया एक मिनट बाद पुनः प्रयास करें।',
+    notePrefix:
+      'यह स्वैच्छिक प्रायोजन है — कर-मुक्त धर्मार्थ दान नहीं है। रिफ़ंड या सहायता के लिए संपर्क करें: ',
+    noteSuffix: '।',
   },
 }
 

@@ -1,14 +1,15 @@
 # 隐私政策
 
-生效日期：2026 年 11 月 3 日。本译文仅供参考，如有出入，以英文版为准。
+生效日期：2026 年 12 月 22 日。本译文仅供参考，如有出入，以英文版为准。
 
 本政策适用于 lollipopkit.com 网站及 lollipopkit 发布的应用。在[应用隐私政策](#app-privacy-policies)中列出的应用另有完整的隐私政策，就该应用而言，以其自身的政策为准。
 
 ## 本网站
 
-- lollipopkit.com 是静态网站，网站自身不设置 Cookie，不包含任何统计分析、广告或跟踪功能。
+- lollipopkit.com 自身不设置 Cookie，不包含任何统计分析、广告或跟踪功能。
 - 你选择的语言保存在浏览器的本地存储中，不会发送到任何地方。
-- 本网站托管于 Cloudflare Pages。Cloudflare 会为提供和保护网站而处理请求数据，例如 IP 地址和浏览器 User-Agent，详见 [Cloudflare 隐私政策](https://www.cloudflare.com/privacypolicy/)。
+- 本网站托管于 Cloudflare Workers 与 D1。Cloudflare 会为提供和保护网站（包括 `/sponsor` 页面的 Turnstile 验证）而处理请求数据，例如 IP 地址和浏览器 User-Agent，详见 [Cloudflare 隐私政策](https://www.cloudflare.com/privacypolicy/)。
+- 如果你在 `/sponsor` 页面通过 Stripe 赞助，付款信息由 [Stripe](https://stripe.com/privacy) 处理；lollipopkit 仅保存赞助金额、币种、时间戳及你自愿填写的展示名称（留空则记为 `Anonymous`），用于在公开赞助者列表中展示。
 
 ## Google 用户数据
 

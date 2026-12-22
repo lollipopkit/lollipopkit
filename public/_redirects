@@ -1,3 +1,8 @@
+# Legacy donate path kept working for existing links in apps and READMEs.
+/donate       /sponsor                                      301
+/donate.html  /sponsor                                      301
+/donate/*     /sponsor                                      301
+
 # Download paths the old lollipopkit.com root (nginx behind cdn.lolli.tech) served.
 # The same files are on cdn.lollipopkit.com, so the old URLs keep working.
 /serverbox    https://cdn.lollipopkit.com/serverbox          301

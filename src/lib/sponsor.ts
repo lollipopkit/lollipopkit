@@ -1,22 +1,15 @@
-export interface DonateLink {
-  /** `alipay` takes its label from the locale; the others are brand names. */
-  key: 'kofi' | 'alipay'
-  url: string
-}
-
-export interface Donation {
+export interface Sponsorship {
   name: string
   currency: 'CNY' | 'USD'
   amount: number
 }
 
-export const links: DonateLink[] = [
-  { key: 'kofi', url: 'https://ko-fi.com/lollipopkit' },
-  { key: 'alipay', url: 'https://qr.alipay.com/tsx12409viy4mxl5suqtjae' },
-]
+export const alipayUrl = 'https://qr.alipay.com/tsx12409viy4mxl5suqtjae'
+export const supportEmail = 'support@lollipopkit.com'
+export const turnstileSiteKey = '0x4AAAAAAG7wCH2D5mBdq6-u'
 
-/** In the order they came in; a new donation goes at the end. */
-export const donations: Donation[] = [
+/** Historical sponsorships recorded before Stripe auto-sync; order reflects arrival. */
+export const sponsorships: Sponsorship[] = [
   { name: '加油', currency: 'CNY', amount: 5 },
   { name: '*玮', currency: 'CNY', amount: 5 },
   { name: 'Eufat', currency: 'CNY', amount: 30 },
@@ -44,14 +37,22 @@ export const donations: Donation[] = [
   { name: '*宇', currency: 'CNY', amount: 18 },
   { name: '**阳', currency: 'CNY', amount: 66.66 },
   { name: '*龙', currency: 'CNY', amount: 50 },
+  { name: 'Daniel', currency: 'USD', amount: 20 },
+  { name: '**宇', currency: 'CNY', amount: 5 },
 ]
 
-const cnyRate: Record<Donation['currency'], number> = {
+const cnyRate: Record<Sponsorship['currency'], number> = {
   CNY: 1,
   USD: 7.2,
 }
 
 /** Descending by approximate CNY value; equal amounts keep arrival order. */
-export const donationsByAmount: Donation[] = [...donations].sort(
-  (a, b) => b.amount * cnyRate[b.currency] - a.amount * cnyRate[a.currency],
-)
+export function sortSponsorshipsByAmount(list: readonly Sponsorship[]): Sponsorship[] {
+  return [...list].sort(
+    (a, b) => b.amount * cnyRate[b.currency] - a.amount * cnyRate[a.currency],
+  )
+}
+
+export function formatSponsorAmount(amount: number): string {
+  return Number.isInteger(amount) ? String(amount) : amount.toFixed(2)
+}

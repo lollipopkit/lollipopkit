@@ -89,21 +89,28 @@ const en: BaseTranslation = {
     blog: 'Blog',
     status: 'Status',
     privacy: 'Privacy',
-    donate: 'Donate',
+    sponsor: 'Sponsor',
   },
   privacy: {
     title: 'Privacy Policy — lollipopkit',
     description:
       'How lollipopkit.com and lollipopkit\'s apps handle your data, including Google user data.',
   },
-  donate: {
-    title: 'Donate — lollipopkit',
-    description: 'Support lollipopkit\'s open-source apps with a donation.',
-    heading: 'Donate',
+  sponsor: {
+    title: 'Sponsor — lollipopkit',
+    description: 'Sponsor lollipopkit\'s open-source apps and tools.',
+    heading: 'Sponsor',
     intro:
-      'lollipopkit\'s apps and tools are free and open source. If they are useful to you, a donation helps fund their development.',
-    donors: 'Donors',
+      'lollipopkit\'s apps and tools (including ServerBox, MosaicIt, MMetrics, and MFuse) are open source. Voluntary sponsorships help fund ongoing development and maintenance.',
+    sponsors: 'Sponsors',
     alipay: 'Alipay',
+    verifying: 'Verifying…',
+    thanks: 'Thanks for sponsoring lollipopkit.',
+    checkoutError: 'Unable to start Stripe checkout. Please try again.',
+    rateLimited: 'Too many requests. Please try again in a minute.',
+    notePrefix:
+      'Voluntary sponsorship — not a tax-deductible charitable donation. For refunds or questions, contact ',
+    noteSuffix: '.',
   },
 }
 
