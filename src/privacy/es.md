@@ -2,7 +2,7 @@
 
 # Política de privacidad
 
-Fecha de entrada en vigor: 22 de diciembre de 2026. Esta traducción es solo informativa; en caso de discrepancia, prevalece la versión en inglés.
+Fecha de entrada en vigor: 24 de diciembre de 2026. Esta traducción es solo informativa; en caso de discrepancia, prevalece la versión en inglés.
 
 Esta política cubre el sitio web lollipopkit.com y las aplicaciones publicadas por lollipopkit. Una aplicación que tenga su propia política de privacidad, indicada en [Políticas de privacidad de las aplicaciones](#app-privacy-policies), se describe allí por completo; esa política prevalece para la aplicación.
 
@@ -11,7 +11,7 @@ Esta política cubre el sitio web lollipopkit.com y las aplicaciones publicadas 
 - lollipopkit.com no establece cookies propias ni contiene analíticas, publicidad ni seguimiento.
 - El idioma que eliges se guarda en el almacenamiento local de tu navegador y nunca se envía a ningún sitio.
 - El sitio está alojado en Cloudflare Workers y D1. Cloudflare procesa datos de las solicitudes, como tu dirección IP y el agente de usuario del navegador, para servir y proteger el sitio (incluida la verificación de Turnstile en `/sponsor`), según se describe en la [política de privacidad de Cloudflare](https://www.cloudflare.com/privacypolicy/).
-- Si patrocinas mediante Stripe en `/sponsor`, los datos de pago los procesa [Stripe](https://stripe.com/privacy). lollipopkit solo guarda el importe, la moneda, la fecha y el nombre visible opcional que indiques voluntariamente (o `Anonymous` si lo dejas vacío) para mostrarlo en la lista pública de patrocinadores.
+- Si patrocinas mediante Stripe en `/sponsor`, los datos de pago los procesa [Stripe](https://stripe.com/privacy). lollipopkit solo guarda el importe, la moneda, la fecha, el nombre visible opcional que indiques voluntariamente (o `Anonymous` si lo dejas vacío) y un comentario opcional para mostrarlos en la lista pública de patrocinadores.
 
 ## Datos de usuario de Google
 
@@ -41,4 +41,4 @@ Los cambios en esta política se publican en esta página con una fecha de entra
 
 ## Contacto
 
-`lollipopkit.com` es operado por **LOLLIPOPKIT LLC**. Para consultas de privacidad o para solicitar la edición o eliminación de tu nombre visible en `/sponsor` (o cualquier otra solicitud sobre tus datos), escribe a [support@lollipopkit.com](mailto:support@lollipopkit.com) o abre una incidencia en el repositorio correspondiente en [github.com/lollipopkit](https://github.com/lollipopkit).
+`lollipopkit.com` es operado por **LOLLIPOPKIT LLC**. Para consultas de privacidad o para solicitar la edición o eliminación de tu nombre visible o comentario en `/sponsor` (o cualquier otra solicitud sobre tus datos), escribe a [support@lollipopkit.com](mailto:support@lollipopkit.com) o abre una incidencia en el repositorio correspondiente en [github.com/lollipopkit](https://github.com/lollipopkit).

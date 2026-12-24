@@ -2,7 +2,7 @@
 
 # Datenschutzerklärung
 
-Stand: 22. Dezember 2026. Diese Übersetzung dient nur zur Information; bei Abweichungen gilt die englische Fassung.
+Stand: 24. Dezember 2026. Diese Übersetzung dient nur zur Information; bei Abweichungen gilt die englische Fassung.
 
 Diese Erklärung gilt für die Website lollipopkit.com und die von lollipopkit veröffentlichten Apps. Hat eine App eine eigene Datenschutzerklärung unter [Datenschutzerklärungen der Apps](#app-privacy-policies), gilt diese vorrangig für die jeweilige App.
 
@@ -11,7 +11,7 @@ Diese Erklärung gilt für die Website lollipopkit.com und die von lollipopkit v
 - lollipopkit.com setzt selbst keine Cookies und enthält weder Analysen noch Werbung oder Tracking.
 - Die gewählte Sprache wird ausschließlich im Local Storage deines Browsers gespeichert und nirgendwohin übertragen.
 - Die Website wird auf Cloudflare Workers und D1 gehostet. Cloudflare verarbeitet Anfragedaten wie IP-Adresse und Browser-User-Agent zur Auslieferung und Absicherung (einschließlich Turnstile-Prüfung auf `/sponsor`), wie in der [Datenschutzerklärung von Cloudflare](https://www.cloudflare.com/privacypolicy/) beschrieben.
-- Wenn du über Stripe auf `/sponsor` sponserst, verarbeitet [Stripe](https://stripe.com/privacy) die Zahlungsdaten. lollipopkit speichert ausschließlich Betrag, Währung, Zeitstempel und den optional freiwillig angegebenen Anzeigenamen (oder `Anonymous`, falls leer) für die öffentliche Sponsorenliste.
+- Wenn du über Stripe auf `/sponsor` sponserst, verarbeitet [Stripe](https://stripe.com/privacy) die Zahlungsdaten. lollipopkit speichert ausschließlich Betrag, Währung, Zeitstempel, den optional freiwillig angegebenen Anzeigenamen (oder `Anonymous`, falls leer) sowie einen optionalen Kommentar für die öffentliche Sponsorenliste.
 
 ## Google-Nutzerdaten
 
@@ -41,4 +41,4 @@ Du kannst den Zugriff jederzeit unter [myaccount.google.com/connections](https:/
 
 ## Kontakt
 
-`lollipopkit.com` wird von **LOLLIPOPKIT LLC** betrieben. Bei Datenschutzfragen oder zur Änderung/Löschung deines Anzeigenamens auf `/sponsor` (sowie für sonstige Datenschutzanfragen) sende eine E-Mail an [support@lollipopkit.com](mailto:support@lollipopkit.com) oder eröffne ein Issue im jeweiligen Repository unter [github.com/lollipopkit](https://github.com/lollipopkit).
+`lollipopkit.com` wird von **LOLLIPOPKIT LLC** betrieben. Bei Datenschutzfragen oder zur Änderung/Löschung deines Anzeigenamens oder Kommentars auf `/sponsor` (sowie für sonstige Datenschutzanfragen) sende eine E-Mail an [support@lollipopkit.com](mailto:support@lollipopkit.com) oder eröffne ein Issue im jeweiligen Repository unter [github.com/lollipopkit](https://github.com/lollipopkit).

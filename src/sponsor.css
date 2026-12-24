@@ -93,6 +93,7 @@
 .sponsor-list li {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 1rem;
   padding: 0.65rem 1.25rem;
   border-bottom: 1px solid var(--light-gray);
@@ -101,6 +102,19 @@
 
 .sponsor-list li:last-child {
   border-bottom: none;
+}
+
+.sponsor-entry {
+  min-width: 0;
+  text-align: start;
+}
+
+.sponsor-comment {
+  margin-top: 0.2rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--stone);
+  text-align: match-parent;
 }
 
 .sponsor-amount {

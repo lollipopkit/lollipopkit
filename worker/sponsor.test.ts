@@ -6,9 +6,11 @@ import {
   handleCreateCheckout,
   handleListSponsors,
   handleStripeWebhook,
+  normalizeSponsorComment,
   normalizeSponsorName,
 } from './sponsor.ts'
 import type { Env } from './env.ts'
+import type { Sponsorship } from '../src/lib/sponsor-types.ts'
 
 // Constructed dynamically so static secret scanners do not flag test fixtures.
 const TEST_WEBHOOK_SECRET = ['whsec', 'unit', 'test', 'fixture'].join('_')
@@ -20,6 +22,7 @@ interface StoredRow {
   name: string
   currency: string
   amount_cents: number
+  comment: string | null
   created_at: number
 }
 
@@ -46,15 +49,16 @@ function createFakeEnv(options: FakeEnvOptions = {}): { env: Env; rows: Map<stri
             throw new Error('simulated D1 write failure')
           }
           if (query.includes('INSERT OR IGNORE INTO sponsors')) {
-            const [id, name, currency, amount_cents, created_at] = args as [
+            const [id, name, currency, amount_cents, comment, created_at] = args as [
               string,
               string,
               string,
               number,
+              string,
               number,
             ]
             if (!rows.has(id)) {
-              rows.set(id, { id, name, currency, amount_cents, created_at })
+              rows.set(id, { id, name, currency, amount_cents, comment, created_at })
             }
           }
           return { success: true }
@@ -117,9 +121,27 @@ test('normalizeSponsorName strips control characters, truncates safely, and fall
   assert.equal(normalizeSponsorName(null), 'Anonymous')
   assert.equal(normalizeSponsorName('   '), 'Anonymous')
   assert.equal(normalizeSponsorName('  Alice\u0000  Bob \n '), 'Alice Bob')
+  assert.equal(normalizeSponsorName('Alice\nBob\tCarol'), 'Alice Bob Carol')
+  assert.equal(normalizeSponsorName('a \u0000 b'), 'a b')
+  assert.equal(normalizeSponsorName('Alice\u202Ertl'), 'Alicertl')
+  assert.equal(normalizeSponsorName(`${'a'.repeat(31)} b`), 'a'.repeat(31))
   assert.equal(normalizeSponsorName('a'.repeat(32)), 'a'.repeat(32))
   assert.equal(normalizeSponsorName('a'.repeat(40)), 'a'.repeat(32))
   assert.equal(normalizeSponsorName('🎉'.repeat(35)), '🎉'.repeat(32))
+})
+
+test('normalizeSponsorComment strips control characters, truncates safely, and defaults to empty string', () => {
+  assert.equal(normalizeSponsorComment(undefined), '')
+  assert.equal(normalizeSponsorComment(null), '')
+  assert.equal(normalizeSponsorComment('   '), '')
+  assert.equal(normalizeSponsorComment('  Keep\u0000  up\n the great work!  '), 'Keep up the great work!')
+  assert.equal(normalizeSponsorComment('Line1\nLine2\tLine3'), 'Line1 Line2 Line3')
+  assert.equal(normalizeSponsorComment('a \u0000 b'), 'a b')
+  assert.equal(normalizeSponsorComment('Hi\u202Eworld'), 'Hiworld')
+  assert.equal(normalizeSponsorComment(`${'a'.repeat(119)} b`), 'a'.repeat(119))
+  assert.equal(normalizeSponsorComment('a'.repeat(120)), 'a'.repeat(120))
+  assert.equal(normalizeSponsorComment('a'.repeat(150)), 'a'.repeat(120))
+  assert.equal(normalizeSponsorComment('🎉'.repeat(130)), '🎉'.repeat(120))
 })
 
 test('handleCreateCheckout enforces config, origin, content-type, rate limit, and Turnstile verification', async () => {
@@ -293,8 +315,13 @@ test('handleCreateCheckout creates Checkout Session with custom-amount price and
   assert.equal('payment_method_types' in params, false)
   assert.deepEqual(params.line_items, [{ price: 'price_test_custom_usd', quantity: 1 }])
   assert.equal('payment_intent_data' in params, false)
+  assert.equal(params.custom_fields?.length, 2)
   assert.equal(params.custom_fields?.[0]?.key, 'sponsor_name')
   assert.equal(params.custom_fields?.[0]?.optional, true)
+  assert.equal(params.custom_fields?.[0]?.text?.maximum_length, 32)
+  assert.equal(params.custom_fields?.[1]?.key, 'sponsor_comment')
+  assert.equal(params.custom_fields?.[1]?.optional, true)
+  assert.equal(params.custom_fields?.[1]?.text?.maximum_length, 120)
   assert.equal(params.success_url, 'https://lollipopkit.com/sponsor?status=success')
   assert.equal(params.cancel_url, 'https://lollipopkit.com/sponsor?status=cancel')
   assert.deepEqual(params.metadata, { source: 'lollipopkit-sponsor' })
@@ -477,7 +504,10 @@ test('handleStripeWebhook verifies signatures, enforces payload limit, and recor
           amount_total: 1500,
           created: 1700000002,
           metadata: { source: 'lollipopkit-sponsor' },
-          custom_fields: [{ key: 'sponsor_name', type: 'text', text: { value: '  Alice  ' } }],
+          custom_fields: [
+            { key: 'sponsor_name', type: 'text', text: { value: '  Alice  ' } },
+            { key: 'sponsor_comment', type: 'text', text: { value: '  Thanks for ServerBox!  ' } },
+          ],
         },
       },
     }),
@@ -500,7 +530,10 @@ test('handleStripeWebhook verifies signatures, enforces payload limit, and recor
           amount_total: 1500,
           created: 1700000002,
           metadata: { source: 'lollipopkit-sponsor' },
-          custom_fields: [{ key: 'sponsor_name', type: 'text', text: { value: 'Modified' } }],
+          custom_fields: [
+            { key: 'sponsor_name', type: 'text', text: { value: 'Modified' } },
+            { key: 'sponsor_comment', type: 'text', text: { value: 'Modified comment' } },
+          ],
         },
       },
     }),
@@ -508,8 +541,9 @@ test('handleStripeWebhook verifies signatures, enforces payload limit, and recor
   )
   assert.equal(rows.size, 1)
   assert.equal(rows.get('cs_async_1')?.name, 'Alice')
+  assert.equal(rows.get('cs_async_1')?.comment, 'Thanks for ServerBox!')
 
-  // Blank custom_fields -> Anonymous (never leaks customer_details.name)
+  // Blank custom_fields -> Anonymous with empty comment (never leaks customer_details.name)
   await handleStripeWebhook(
     await signedWebhookRequest({
       id: 'evt_anon',
@@ -524,7 +558,10 @@ test('handleStripeWebhook verifies signatures, enforces payload limit, and recor
           created: 1700000003,
           customer_details: { name: 'Real Legal Name' },
           metadata: { source: 'lollipopkit-sponsor' },
-          custom_fields: [{ key: 'sponsor_name', type: 'text', text: { value: null } }],
+          custom_fields: [
+            { key: 'sponsor_name', type: 'text', text: { value: null } },
+            { key: 'sponsor_comment', type: 'text', text: { value: '   ' } },
+          ],
         },
       },
     }),
@@ -532,6 +569,44 @@ test('handleStripeWebhook verifies signatures, enforces payload limit, and recor
   )
   assert.equal(rows.size, 2)
   assert.equal(rows.get('cs_anon_1')?.name, 'Anonymous')
+  assert.equal(rows.get('cs_anon_1')?.comment, '')
+
+  // Metadata fallback when custom_fields are absent
+  await handleStripeWebhook(
+    await signedWebhookRequest({
+      id: 'evt_meta_fallback',
+      type: 'checkout.session.completed',
+      data: {
+        object: {
+          id: 'cs_meta_1',
+          mode: 'payment',
+          payment_status: 'paid',
+          currency: 'usd',
+          amount_total: 800,
+          created: 1700000004,
+          metadata: {
+            source: 'lollipopkit-sponsor',
+            sponsor_name: '  Bob  ',
+            sponsor_comment: 'Line1\nLine2',
+          },
+        },
+      },
+    }),
+    env,
+  )
+  assert.equal(rows.size, 3)
+  assert.equal(rows.get('cs_meta_1')?.name, 'Bob')
+  assert.equal(rows.get('cs_meta_1')?.comment, 'Line1 Line2')
+
+  // Legacy/unexpected D1 row with null comment and unknown currency falls back cleanly
+  rows.set('cs_legacy_1', {
+    id: 'cs_legacy_1',
+    name: 'Legacy',
+    currency: 'EUR',
+    amount_cents: 1200,
+    comment: null,
+    created_at: 1700000005,
+  })
 
   // DB failure -> 500 so Stripe retries delivery
   const { env: failingDbEnv } = createFakeEnv({ failDbWrite: true })
@@ -546,7 +621,7 @@ test('handleStripeWebhook verifies signatures, enforces payload limit, and recor
           payment_status: 'paid',
           currency: 'usd',
           amount_total: 500,
-          created: 1700000004,
+          created: 1700000006,
           metadata: { source: 'lollipopkit-sponsor' },
         },
       },
@@ -555,15 +630,15 @@ test('handleStripeWebhook verifies signatures, enforces payload limit, and recor
   )
   assert.equal(dbFailRes.status, 500)
 
-  // List endpoint returns sorted records in major currency units and handles 500
+  // List endpoint returns sorted records in integer minor units (cents) and handles 500
   const listRes = await handleListSponsors(env)
   assert.equal(listRes.status, 200)
-  const listData = (await listRes.json()) as {
-    sponsors: Array<{ name: string; currency: string; amount: number }>
-  }
+  const listData = (await listRes.json()) as { sponsors: Sponsorship[] }
   assert.deepEqual(listData.sponsors, [
-    { name: 'Alice', currency: 'USD', amount: 15 },
-    { name: 'Anonymous', currency: 'USD', amount: 2.5 },
+    { name: 'Alice', currency: 'USD', amountCents: 1500, comment: 'Thanks for ServerBox!' },
+    { name: 'Anonymous', currency: 'USD', amountCents: 250, comment: '' },
+    { name: 'Bob', currency: 'USD', amountCents: 800, comment: 'Line1 Line2' },
+    { name: 'Legacy', currency: 'USD', amountCents: 1200, comment: '' },
   ])
 
   const { env: readFailEnv } = createFakeEnv({ failDbRead: true })

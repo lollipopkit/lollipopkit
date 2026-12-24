@@ -10,6 +10,8 @@
      */
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
     "resolveJsonModule": true,
     /**
      * To have warnings / errors of the Svelte compiler at the
@@ -39,5 +41,6 @@
    * modules that only `App.svelte` imports were never pulled into the program and an
    * invalid locale file passed `bun run check` untouched.
    */
-  "include": ["src/**/*.ts", "src/**/*.svelte"]
+  "include": ["src/**/*.ts", "src/**/*.svelte"],
+  "exclude": ["src/**/*.test.ts"]
 }

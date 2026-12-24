@@ -1,15 +1,18 @@
 import Stripe from 'stripe'
+import { Currency, isCurrency, type Sponsorship } from '../src/lib/sponsor-types.ts'
 import type { Env } from './env.ts'
 
 const STRIPE_API_VERSION = '2026-12-16.endive' as const
 const INTEGRATION_IDENTIFIER = 'lollipopkit_sponsor_krmvxqpt'
 const SPONSOR_METADATA_SOURCE = 'lollipopkit-sponsor'
 const SPONSOR_NAME_FIELD_KEY = 'sponsor_name'
+const SPONSOR_COMMENT_FIELD_KEY = 'sponsor_comment'
 const TURNSTILE_ACTION = 'sponsor-checkout'
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 
 const MIN_AMOUNT_CENTS = 100
 const MAX_NAME_LENGTH = 32
+const MAX_COMMENT_LENGTH = 120
 const MAX_CHECKOUT_BODY_BYTES = 4096
 const MAX_WEBHOOK_BODY_BYTES = 262_144
 const DEFAULT_SPONSOR_NAME = 'Anonymous'
@@ -261,6 +264,13 @@ export async function handleCreateCheckout(
           optional: true,
           text: { maximum_length: MAX_NAME_LENGTH },
         },
+        {
+          key: SPONSOR_COMMENT_FIELD_KEY,
+          label: { type: 'custom', custom: 'Comment' },
+          type: 'text',
+          optional: true,
+          text: { maximum_length: MAX_COMMENT_LENGTH },
+        },
       ],
       success_url: `${trustedUrl.origin}/sponsor?status=success`,
       cancel_url: `${trustedUrl.origin}/sponsor?status=cancel`,
@@ -286,25 +296,44 @@ export async function handleCreateCheckout(
   }
 }
 
-export function normalizeSponsorName(value: unknown): string {
-  if (typeof value !== 'string') return DEFAULT_SPONSOR_NAME
-  const cleaned = value.replace(CONTROL_CHARS_PATTERN, '').replace(/\s+/g, ' ').trim()
-  if (cleaned.length === 0) return DEFAULT_SPONSOR_NAME
+function normalizeTextField(value: unknown, maxLength: number): string {
+  if (typeof value !== 'string') return ''
+  const cleaned = value
+    .replace(/\s+/g, ' ')
+    .replace(CONTROL_CHARS_PATTERN, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (cleaned.length === 0) return ''
   const chars = Array.from(cleaned)
-  return chars.length > MAX_NAME_LENGTH
-    ? chars.slice(0, MAX_NAME_LENGTH).join('').trim() || DEFAULT_SPONSOR_NAME
-    : cleaned
+  return chars.length > maxLength ? chars.slice(0, maxLength).join('').trim() : cleaned
+}
+
+export function normalizeSponsorName(value: unknown): string {
+  return normalizeTextField(value, MAX_NAME_LENGTH) || DEFAULT_SPONSOR_NAME
+}
+
+export function normalizeSponsorComment(value: unknown): string {
+  return normalizeTextField(value, MAX_COMMENT_LENGTH)
+}
+
+function extractCustomTextField(
+  session: Stripe.Checkout.Session,
+  fieldKey: string,
+): string | undefined {
+  const field = session.custom_fields?.find((item) => item.key === fieldKey)
+  if (field?.text?.value) {
+    return field.text.value
+  }
+  const metadataValue = session.metadata?.[fieldKey]
+  return typeof metadataValue === 'string' && metadataValue.length > 0 ? metadataValue : undefined
 }
 
 function extractSponsorName(session: Stripe.Checkout.Session): string {
-  const field = session.custom_fields?.find((item) => item.key === SPONSOR_NAME_FIELD_KEY)
-  if (field?.text?.value) {
-    return normalizeSponsorName(field.text.value)
-  }
-  if (session.metadata?.sponsor_name) {
-    return normalizeSponsorName(session.metadata.sponsor_name)
-  }
-  return DEFAULT_SPONSOR_NAME
+  return normalizeSponsorName(extractCustomTextField(session, SPONSOR_NAME_FIELD_KEY))
+}
+
+function extractSponsorComment(session: Stripe.Checkout.Session): string {
+  return normalizeSponsorComment(extractCustomTextField(session, SPONSOR_COMMENT_FIELD_KEY))
 }
 
 function isSponsorSession(session: Stripe.Checkout.Session): boolean {
@@ -330,16 +359,17 @@ async function recordPaidSponsorship(session: Stripe.Checkout.Session, env: Env)
   }
 
   const displayName = extractSponsorName(session)
+  const comment = extractSponsorComment(session)
   const createdAt =
     typeof session.created === 'number' && Number.isInteger(session.created)
       ? session.created
       : Math.floor(Date.now() / 1000)
 
   await env.DB.prepare(
-    `INSERT OR IGNORE INTO sponsors (id, name, currency, amount_cents, created_at)
-     VALUES (?1, ?2, ?3, ?4, ?5)`,
+    `INSERT OR IGNORE INTO sponsors (id, name, currency, amount_cents, comment, created_at)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6)`,
   )
-    .bind(session.id, displayName, 'USD', session.amount_total, createdAt)
+    .bind(session.id, displayName, Currency.USD, session.amount_total, comment, createdAt)
     .run()
 
   return true
@@ -407,20 +437,22 @@ interface SponsorRow {
   name: string
   currency: string
   amount_cents: number
+  comment: string | null
 }
 
 export async function handleListSponsors(env: Env): Promise<Response> {
   try {
     const result = await env.DB.prepare(
-      `SELECT name, currency, amount_cents
+      `SELECT name, currency, amount_cents, comment
        FROM sponsors
        ORDER BY created_at ASC, id ASC`,
     ).all<SponsorRow>()
 
-    const sponsors = result.results.map((row) => ({
+    const sponsors: Sponsorship[] = result.results.map((row) => ({
       name: row.name,
-      currency: row.currency === 'CNY' ? 'CNY' : 'USD',
-      amount: row.amount_cents / 100,
+      currency: isCurrency(row.currency) ? row.currency : Currency.USD,
+      amountCents: row.amount_cents,
+      comment: row.comment ?? '',
     }))
 
     return jsonResponse({ sponsors })

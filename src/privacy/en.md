@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective date: December 22, 2026
+Effective date: December 24, 2026
 
 This policy covers the website lollipopkit.com and the apps published by lollipopkit. An app that has a privacy policy of its own, listed under [App privacy policies](#app-privacy-policies), is described there in full; that policy takes precedence for the app.
 
@@ -9,7 +9,7 @@ This policy covers the website lollipopkit.com and the apps published by lollipo
 - lollipopkit.com sets no cookies of its own and contains no analytics, advertising, or tracking.
 - The language you choose is stored in your browser's local storage and never sent anywhere.
 - The site is hosted on Cloudflare Workers and D1. Cloudflare processes request data such as your IP address and browser user agent to deliver and protect the site (including Turnstile verification on `/sponsor`), as described in [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
-- If you sponsor via Stripe on `/sponsor`, payment details are processed by [Stripe](https://stripe.com/privacy). lollipopkit stores only the sponsorship amount, currency, timestamp, and the optional display name you voluntarily enter (or `Anonymous` if left blank) to show on the public sponsor list.
+- If you sponsor via Stripe on `/sponsor`, payment details are processed by [Stripe](https://stripe.com/privacy). lollipopkit stores only the sponsorship amount, currency, timestamp, optional display name you voluntarily enter (or `Anonymous` if left blank), and optional comment to show on the public sponsor list.
 
 ## Google user data
 
@@ -39,4 +39,4 @@ Changes to this policy are published on this page with an updated effective date
 
 ## Contact
 
-`lollipopkit.com` is operated by **LOLLIPOPKIT LLC**. For privacy questions, or to request editing or deletion of your display name on `/sponsor` (or any other data rights request), email [support@lollipopkit.com](mailto:support@lollipopkit.com) or open an issue in the relevant repository at [github.com/lollipopkit](https://github.com/lollipopkit).
+`lollipopkit.com` is operated by **LOLLIPOPKIT LLC**. For privacy questions, or to request editing or deletion of your display name or comment on `/sponsor` (or any other data rights request), email [support@lollipopkit.com](mailto:support@lollipopkit.com) or open an issue in the relevant repository at [github.com/lollipopkit](https://github.com/lollipopkit).

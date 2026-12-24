@@ -1,0 +1,1 @@
+ALTER TABLE sponsors ADD COLUMN comment TEXT NOT NULL DEFAULT '';

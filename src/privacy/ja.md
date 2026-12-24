@@ -2,7 +2,7 @@
 
 # プライバシーポリシー
 
-発効日：2026年12月22日。本翻訳は参考用であり、相違がある場合は英語版が優先されます。
+発効日：2026年12月24日。本翻訳は参考用であり、相違がある場合は英語版が優先されます。
 
 本ポリシーはウェブサイト lollipopkit.com および lollipopkit が公開するアプリに適用されます。[アプリのプライバシーポリシー](#app-privacy-policies)に記載されたアプリには独自のポリシーがあり、そのアプリについてはそちらが優先されます。
 
@@ -11,7 +11,7 @@
 - lollipopkit.com 自体は Cookie を設定せず、アクセス解析・広告・トラッキングを一切含みません。
 - 選択した言語はブラウザのローカルストレージに保存され、外部へ送信されることはありません。
 - 本サイトは Cloudflare Workers および D1 上でホストされています。Cloudflare はサイトの配信と保護（`/sponsor` での Turnstile 検証を含む）のために IP アドレスやブラウザの User-Agent などのリクエストデータを処理します。詳細は [Cloudflare プライバシーポリシー](https://www.cloudflare.com/privacypolicy/) をご覧ください。
-- `/sponsor` で Stripe 経由のスポンサーシップを行う場合、決済情報は [Stripe](https://stripe.com/privacy) により処理されます。lollipopkit は公開スポンサー一覧への表示を目的として、金額・通貨・タイムスタンプ、および任意で入力された表示名（未入力の場合は `Anonymous`）のみを保存します。
+- `/sponsor` で Stripe 経由のスポンサーシップを行う場合、決済情報は [Stripe](https://stripe.com/privacy) により処理されます。lollipopkit は公開スポンサー一覧への表示を目的として、金額・通貨・タイムスタンプ、任意で入力された表示名（未入力の場合は `Anonymous`）、および任意のコメントのみを保存します。
 
 ## Google ユーザーデータ
 
@@ -41,4 +41,4 @@
 
 ## お問い合わせ
 
-`lollipopkit.com` は **LOLLIPOPKIT LLC** が運営しています。プライバシーに関するお問い合わせや、`/sponsor` 一覧の表示名の変更・削除依頼（その他のデータ権利に関する請求を含む）は [support@lollipopkit.com](mailto:support@lollipopkit.com) へご連絡いただくか、[github.com/lollipopkit](https://github.com/lollipopkit) の該当リポジトリで issue を作成してください。
+`lollipopkit.com` は **LOLLIPOPKIT LLC** が運営しています。プライバシーに関するお問い合わせや、`/sponsor` 一覧の表示名・コメントの変更・削除依頼（その他のデータ権利に関する請求を含む）は [support@lollipopkit.com](mailto:support@lollipopkit.com) へご連絡いただくか、[github.com/lollipopkit](https://github.com/lollipopkit) の該当リポジトリで issue を作成してください。

@@ -1,6 +1,6 @@
 # 隐私政策
 
-生效日期：2026 年 12 月 22 日。本译文仅供参考，如有出入，以英文版为准。
+生效日期：2026 年 12 月 24 日。本译文仅供参考，如有出入，以英文版为准。
 
 本政策适用于 lollipopkit.com 网站及 lollipopkit 发布的应用。在[应用隐私政策](#app-privacy-policies)中列出的应用另有完整的隐私政策，就该应用而言，以其自身的政策为准。
 
@@ -9,7 +9,7 @@
 - lollipopkit.com 自身不设置 Cookie，不包含任何统计分析、广告或跟踪功能。
 - 你选择的语言保存在浏览器的本地存储中，不会发送到任何地方。
 - 本网站托管于 Cloudflare Workers 与 D1。Cloudflare 会为提供和保护网站（包括 `/sponsor` 页面的 Turnstile 验证）而处理请求数据，例如 IP 地址和浏览器 User-Agent，详见 [Cloudflare 隐私政策](https://www.cloudflare.com/privacypolicy/)。
-- 如果你在 `/sponsor` 页面通过 Stripe 赞助，付款信息由 [Stripe](https://stripe.com/privacy) 处理；lollipopkit 仅保存赞助金额、币种、时间戳及你自愿填写的展示名称（留空则记为 `Anonymous`），用于在公开赞助者列表中展示。
+- 如果你在 `/sponsor` 页面通过 Stripe 赞助，付款信息由 [Stripe](https://stripe.com/privacy) 处理；lollipopkit 仅保存赞助金额、币种、时间戳、你自愿填写的展示名称（留空则记为 `Anonymous`）及可选留言，用于在公开赞助者列表中展示。
 
 ## Google 用户数据
 
@@ -39,4 +39,4 @@
 
 ## 联系方式
 
-`lollipopkit.com` 由 **LOLLIPOPKIT LLC** 运营。如对本政策有疑问，或需要修改/删除你在 `/sponsor` 公开榜单中的展示名称（以及行使其他数据权利），请发送邮件至 [support@lollipopkit.com](mailto:support@lollipopkit.com)，或在相关应用的仓库中提交 issue（见 [github.com/lollipopkit](https://github.com/lollipopkit)）。
+`lollipopkit.com` 由 **LOLLIPOPKIT LLC** 运营。如对本政策有疑问，或需要修改/删除你在 `/sponsor` 公开榜单中的展示名称或留言（以及行使其他数据权利），请发送邮件至 [support@lollipopkit.com](mailto:support@lollipopkit.com)，或在相关应用的仓库中提交 issue（见 [github.com/lollipopkit](https://github.com/lollipopkit)）。

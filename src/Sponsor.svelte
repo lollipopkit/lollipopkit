@@ -7,6 +7,7 @@
   import {
     alipayUrl,
     formatSponsorAmount,
+    isSponsorship,
     sortSponsorshipsByAmount,
     sponsorships as staticSponsorships,
     supportEmail,
@@ -210,16 +211,7 @@
       if (!response.ok || seq !== fetchSeq) return
       const data = (await response.json()) as { sponsors?: unknown }
       if (!Array.isArray(data.sponsors) || seq !== fetchSeq) return
-      liveSponsorships = data.sponsors.filter(
-        (item): item is Sponsorship =>
-          typeof item === 'object' &&
-          item !== null &&
-          typeof (item as Sponsorship).name === 'string' &&
-          ((item as Sponsorship).currency === 'USD' || (item as Sponsorship).currency === 'CNY') &&
-          typeof (item as Sponsorship).amount === 'number' &&
-          Number.isFinite((item as Sponsorship).amount) &&
-          (item as Sponsorship).amount > 0,
-      )
+      liveSponsorships = data.sponsors.filter(isSponsorship)
     } catch {
       // Static historical list remains visible if the API is unreachable.
     }
@@ -335,10 +327,16 @@
   <h2>{$LL.sponsor.sponsors()}</h2>
   <ul class="sponsor-list">
     {#each sortedSponsorships as entry, index (index)}
+      {@const comment = entry.comment.trim()}
       <li>
-        <span dir="auto">{entry.name}</span>
+        <div class="sponsor-entry">
+          <span class="sponsor-name" dir="auto">{entry.name}</span>
+          {#if comment}
+            <p class="sponsor-comment" dir="auto">{comment}</p>
+          {/if}
+        </div>
         <span class="sponsor-amount" dir="ltr">
-          {entry.currency} {formatSponsorAmount(entry.amount)}
+          {entry.currency} {formatSponsorAmount(entry.amountCents)}
         </span>
       </li>
     {/each}

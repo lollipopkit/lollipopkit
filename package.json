@@ -12,7 +12,7 @@
     "typesafe-i18n": "node scripts/i18n.ts --no-watch",
     "readme": "node scripts/readme.ts",
     "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.worker.json && tsc --noEmit -p tsconfig.test.json && node scripts/readme.ts --check",
-    "test": "node --test worker/sponsor.test.ts",
+    "test": "node --test worker/sponsor.test.ts src/lib/sponsor.test.ts",
     "build": "npm run check && vite build",
     "db:migrate:local": "CI=1 wrangler d1 migrations apply lollipopkit-donate --local",
     "db:migrate:remote": "CI=1 wrangler d1 migrations apply lollipopkit-donate --remote",

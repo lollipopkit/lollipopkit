@@ -128,13 +128,15 @@ The owner chose not to link the LGBT+ Avatar Gen (https://tsag.lpkt.cn) or JWT
 The old download paths, `/serverbox` and `/gptbox`, redirect to the CDN (see below).
 
 `sponsor.html` (served at `/sponsor`; `/donate` redirects here with 301) replaces the
-CDN's old donate page. Historical sponsorships and the Alipay link live in
-`src/lib/sponsor.ts`. Clicking Stripe runs invisible Cloudflare Turnstile verification
-plus per-IP rate limiting (`CHECKOUT_RATE_LIMITER`, 5 req/min) on
-`POST /api/sponsor/checkout`, which creates a one-time Stripe Checkout Session backed by
-a custom-amount USD Price ($1–$10,000, no preset) and optional `sponsor_name` custom
-field (compatible with Stripe Managed Payments). Completed sponsorships are
-recorded into D1 via `POST /api/stripe/webhook` (`checkout.session.completed` and
+CDN's old donate page. Historical sponsorships (stored as `Sponsorship[]` with `name`,
+`currency`, integer `amountCents`, and `comment`) and the Alipay link live in
+`src/lib/sponsor.ts` (shared schema in `src/lib/sponsor-types.ts`). Clicking Stripe runs
+invisible Cloudflare Turnstile verification plus per-IP rate limiting
+(`CHECKOUT_RATE_LIMITER`, 5 req/min) on `POST /api/sponsor/checkout`, which creates a
+one-time Stripe Checkout Session backed by a custom-amount USD Price ($1–$10,000, no
+preset) and optional `sponsor_name` and `sponsor_comment` custom fields (compatible with
+Stripe Managed Payments). Completed sponsorships are recorded into D1 via
+`POST /api/stripe/webhook` (`checkout.session.completed` and
 `checkout.session.async_payment_succeeded`) and merged on the client from
 `GET /api/sponsors`.
 A zone Redirect Rule sends `cdn.lollipopkit.com/donate` and everything under it to

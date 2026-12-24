@@ -2,7 +2,7 @@
 
 # 개인정보처리방침
 
-시행일: 2026년 12월 22일. 이 번역본은 참고용이며 차이가 있는 경우 영문본이 우선합니다.
+시행일: 2026년 12월 24일. 이 번역본은 참고용이며 차이가 있는 경우 영문본이 우선합니다.
 
 본 방침은 lollipopkit.com 웹사이트와 lollipopkit이 배포하는 앱에 적용됩니다. [앱 개인정보처리방침](#app-privacy-policies)에 명시된 앱은 별도의 방침을 가지며 해당 앱에 대해서는 그 방침이 우선합니다.
 
@@ -11,7 +11,7 @@
 - lollipopkit.com 자체는 쿠키를 설정하지 않으며 분석, 광고 또는 추적 도구를 포함하지 않습니다.
 - 선택한 언어는 브라우저의 로컬 스토리지에 저장되며 외부로 전송되지 않습니다.
 - 본 사이트는 Cloudflare Workers와 D1에서 호스팅됩니다. Cloudflare는 사이트 제공 및 보호(`/sponsor`의 Turnstile 검증 포함)를 위해 IP 주소와 브라우저 User-Agent 같은 요청 데이터를 처리하며, 자세한 내용은 [Cloudflare 개인정보처리방침](https://www.cloudflare.com/privacypolicy/)을 참고하세요.
-- `/sponsor`에서 Stripe를 통해 후원하는 경우 결제 정보는 [Stripe](https://stripe.com/privacy)가 처리합니다. lollipopkit은 공개 후원자 목록 표시를 위해 금액, 통화, 타임스탬프 및 자발적으로 입력한 표시 이름(미입력 시 `Anonymous`)만 저장합니다.
+- `/sponsor`에서 Stripe를 통해 후원하는 경우 결제 정보는 [Stripe](https://stripe.com/privacy)가 처리합니다. lollipopkit은 공개 후원자 목록 표시를 위해 금액, 통화, 타임스탬프, 자발적으로 입력한 표시 이름(미입력 시 `Anonymous`) 및 선택적 코멘트만 저장합니다.
 
 ## Google 사용자 데이터
 
@@ -41,4 +41,4 @@ Google API로부터 수신한 정보의 사용 및 전송은 Limited Use 요구 
 
 ## 문의
 
-`lollipopkit.com`은 **LOLLIPOPKIT LLC**가 운영합니다. 개인정보 관련 문의나 `/sponsor` 목록의 표시 이름 수정/삭제 요청(및 기타 데이터 권리 행사 요청)은 [support@lollipopkit.com](mailto:support@lollipopkit.com)으로 이메일을 보내거나 [github.com/lollipopkit](https://github.com/lollipopkit)의 해당 저장소에 이슈를 등록해 주세요.
+`lollipopkit.com`은 **LOLLIPOPKIT LLC**가 운영합니다. 개인정보 관련 문의나 `/sponsor` 목록의 표시 이름 또는 코멘트 수정/삭제 요청(및 기타 데이터 권리 행사 요청)은 [support@lollipopkit.com](mailto:support@lollipopkit.com)으로 이메일을 보내거나 [github.com/lollipopkit](https://github.com/lollipopkit)의 해당 저장소에 이슈를 등록해 주세요.
